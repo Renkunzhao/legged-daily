@@ -1,14 +1,14 @@
 [English](../README.md) | **中文**
 # 腿足机器人研究索引
 
-一个面向研究的 **腿足机器人** curated index，重点支持：
-- 通过 master lists 做长期检索
-- 通过日期日志做每日发现
-- 直接在 GitHub Markdown 中浏览和编辑
+一个面向 **腿足机器人** 领域的 curated index 与知识库，**既支持人类在 GitHub 上直接阅读浏览，也可作为结构化资源库供 AI 调研与编程 Agent 检索使用**，重点提供：
+- 通过 master lists 进行长期检索
+- 通过日期日志进行每日发现
+- 兼顾人类阅读与 Agent 检索的清晰 Markdown 结构
 
-本仓库用于支持从事腿足运动及相关方向的学生和研究者进行 **研究发现、方向定位和长期参考**。
+本仓库用于支持从事腿足运动及相关方向的学生、研究者和 AI Agent 进行 **研究发现、方向定位、工具/数据集选型和长期参考**。
 
-> 本仓库是 curated index，不是 benchmark、ranking 或 evaluation。
+> 本仓库是 curated index 与知识库，不是 benchmark、ranking 或 evaluation。
 > 条目基于公开信息整理，目标是在 GitHub 中保持有用、可读、可维护。
 
 ---
@@ -25,6 +25,16 @@
 
 - [legged-daily/](legged-daily/) — 按日期记录的每日更新和新发现
 
+## 供 AI Agent 使用
+
+本仓库可直接作为研究 Agent、社区其他用户 Agent 以及编程 Agent 的外部资源库：
+
+- **Research / Web Agent（`llms.txt`）**：先读取 [`llms.txt`](../llms.txt)（或远程原始文件 `https://raw.githubusercontent.com/Renkunzhao/legged-daily/main/llms.txt`），即可获取紧凑的分类导航、原始文件链接和检索规范。
+- **便携式 Agent Skill（[`skills/legged-robotics-kb/SKILL.md`](../skills/legged-robotics-kb/SKILL.md)）**：
+  - **跨平台 / 社区安装**：运行 `npx skills add Renkunzhao/legged-daily`，或将 `skills/legged-robotics-kb` 软链接到 `~/.claude/skills/` 或 `~/.agents/skills/`。
+  - **Antigravity 全局跨项目复用**：在 `~/.gemini/config/skills.json` 中添加 `{ "path": "/path/to/legged-daily/skills" }`（在本仓库内会通过 [`.agents/skills.json`](../.agents/skills.json) 自动发现）。
+- **本地克隆 / 工作区直连**：阅读 [`AGENTS.md`](../AGENTS.md) 的 Agent 在回答研究或工程问题时会自动进入 **只读检索模式**，优先检索根目录英文主列表并跳过 `zh/` 与 `drafts/` 中的重复内容。
+
 ## 搜索策略
 
 发现来源按以下层级展开：
@@ -36,7 +46,7 @@
 
 ## 模板与草稿
 
-本仓库由 agent 维护。[templates/legged-daily-template.md](templates/legged-daily-template.md) 定义每日输出格式，[drafts/](drafts/) 存放正式发布前可推送到 GitHub 预览的工作草稿。
+本仓库依据 [AGENTS.md](../AGENTS.md) 借助 Agent 维护。[templates/legged-daily-template.md](templates/legged-daily-template.md) 定义每日输出格式，[drafts/](drafts/) 存放正式发布前可推送到 GitHub 预览的工作草稿。
 
 ---
 

@@ -9,9 +9,12 @@
 
 ### Paper Title
 - Link: ...
-- Source: arXiv / ICRA / IROS / RSS / RA-L / T-RO / CoRL / CVPR / NeurIPS / AAAI / IJRR / Science Robotics
+- Source: arXiv / ICRA / IROS / RSS / RA-L / T-RO / CoRL / CVPR / ICCV / ECCV / NeurIPS / ICLR / AAAI / IJRR / Science Robotics / ACM TOG
 - Date: YYYY-MM-DD
 - Authors: ...
+- Code: 可选官方代码仓库链接（无则省略）
+- Project: 可选项目主页链接（无则省略）
+- Dataset: 可选公开数据集链接（无则省略）
 - Topics: ...
 - Summary: 简洁、适合长期保存的描述
 - Notes: 可选检索备注、与相邻工作的关系、关键想法或后续跟踪点
@@ -23,10 +26,11 @@
 
 ### Repo Name
 - Link: ...
-- Category: control / RL / MPC / simulator / retargeting / dataset tooling / toolkit / viewer
-- Robot Type: humanoid / quadruped / general
-- Simulator: MuJoCo / Isaac / Raisim / PyBullet / other / none
+- Category: control / RL / MPC / whole-body control / simulator / retargeting / motion generation / state estimation / dataset tooling / toolkit / viewer
+- Robot Type: humanoid / quadruped / biped / wheeled-legged / general（如面向特定机型请在括号内注明，例如 humanoid (Unitree G1)）
+- Simulator: Isaac Lab / Isaac Gym / MuJoCo / MJX / Genesis / Raisim / PyBullet / Pinocchio / general / none
 - Deploy: sim / hardware / both / browser / data
+- Paper: 可选关联论文链接（无则省略）
 - Summary: 简洁、适合长期保存的描述
 - Notes: 可选上下文、优势、限制或相关工具
 
@@ -43,6 +47,8 @@
 - 格式： npz / csv / c3d / bvh / SMPL / 视频 / hdf5 / pkl / pdf / 其他
 - 获取方式： 公开 / 需同意许可 / 需注册 / 需向作者申请
 - 许可： ...
+- 论文： 可选关联论文链接（无则省略）
+- 代码： 可选数据加载工具或配套仓库链接（无则省略）
 - 摘要： 简洁、适合长期保存的描述
 - 备注： 可选的注意事项、质量问题，或相关论文和仓库
 
@@ -75,6 +81,7 @@
 ### Institution / Company / Lab / Team
 - Type: PhD / RA / Internship / Research Engineer / Postdoc
 - Location: ...
+- Link: 官方招聘帖或实验室招聘页链接（仅在无公开链接时省略）
 - Source: official website / careers page / X / LinkedIn / lab page
 - Deadline: YYYY-MM-DD / rolling / unknown
 - Topics: locomotion / humanoid / quadruped / RL / MPC / perception / robotics systems / manipulation

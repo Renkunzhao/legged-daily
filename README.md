@@ -1,14 +1,14 @@
 **English** | [中文](zh/README.md)
 # Legged Robotics Research Index
 
-A curated research-oriented index for **legged robotics**, focused on:
+A curated index and knowledge base for **legged robotics**, designed **both for direct human browsing on GitHub and as a structured resource for AI research and coding agents**, focused on:
 - long-term retrieval through master lists
 - daily discovery through dated logs
-- direct browsing and editing in GitHub Markdown
+- clean Markdown structure for direct reading and agent lookup
 
-This repository is intended to support **research discovery, orientation, and long-term reference** for students and researchers working on legged locomotion and related areas.
+This repository is intended to support **research discovery, orientation, toolkit/dataset selection, and long-term reference** for students, researchers, and AI agents working on legged locomotion and related areas.
 
-> This repository is a curated index, not a benchmark, ranking, or evaluation.
+> This repository is a curated index and knowledge base, not a benchmark, ranking, or evaluation.
 > Entries are based on publicly available information and are intended to be useful, readable, and maintainable in GitHub.
 
 ---
@@ -25,6 +25,16 @@ This repository is intended to support **research discovery, orientation, and lo
 
 - [legged-daily/](legged-daily/) — dated daily updates and new findings
 
+## For AI Agents
+
+This repository can be used directly as an external knowledge base by research agents, community users' agents, and coding agents:
+
+- **Research / Web Agents (`llms.txt`)**: Start with [`llms.txt`](llms.txt) (or its raw GitHub URL: `https://raw.githubusercontent.com/Renkunzhao/legged-daily/main/llms.txt`) for a compact category map, raw file links, and retrieval rules.
+- **Portable Agent Skill ([`skills/legged-robotics-kb/SKILL.md`](skills/legged-robotics-kb/SKILL.md))**:
+  - **Cross-platform / Community install**: Run `npx skills add Renkunzhao/legged-daily`, or symlink `skills/legged-robotics-kb` into `~/.claude/skills/` or `~/.agents/skills/`.
+  - **Antigravity across local workspaces**: Add `{ "path": "/path/to/legged-daily/skills" }` to `~/.gemini/config/skills.json` (auto-discovered inside this repo via [`.agents/skills.json`](.agents/skills.json)).
+- **Direct Workspace / Clone**: Agents reading [`AGENTS.md`](AGENTS.md) default to **read-only retrieval mode** when answering research or engineering questions, querying the canonical English master lists while skipping `zh/` and `drafts/` duplicates.
+
 ## Search Strategy
 
 Discovery layers through these source categories:
@@ -35,7 +45,7 @@ Discovery layers through these source categories:
 4. **Adjacent high-signal sources** when clearly relevant to legged robotics.
 
 ## Templates & Drafts
-This repo is maintained by an agent. [templates/legged-daily-template.md](templates/legged-daily-template.md) defines the daily output format, while [drafts/](drafts/) holds working drafts that may be pushed for GitHub preview before formal publication.
+This repo is curated with agent assistance per [AGENTS.md](AGENTS.md). [templates/legged-daily-template.md](templates/legged-daily-template.md) defines the daily output format, while [drafts/](drafts/) holds working drafts that may be pushed for GitHub preview before formal publication.
 
 ---
 

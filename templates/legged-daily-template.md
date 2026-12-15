@@ -9,9 +9,12 @@
 
 ### Paper Title
 - Link: ...
-- Source: arXiv / ICRA / IROS / RSS / RA-L / T-RO / CoRL / CVPR / NeurIPS / AAAI / IJRR / Science Robotics
+- Source: arXiv / ICRA / IROS / RSS / RA-L / T-RO / CoRL / CVPR / ICCV / ECCV / NeurIPS / ICLR / AAAI / IJRR / Science Robotics / ACM TOG
 - Date: YYYY-MM-DD
 - Authors: ...
+- Code: optional official repository URL (omit when unavailable)
+- Project: optional project page URL (omit when unavailable)
+- Dataset: optional released dataset URL (omit when unavailable)
 - Topics: ...
 - Summary: concise long-term description
 - Notes: optional retrieval notes, relation to nearby work, key ideas, or follow-up comments
@@ -23,10 +26,11 @@
 
 ### Repo Name
 - Link: ...
-- Category: control / RL / MPC / simulator / retargeting / dataset tooling / toolkit / viewer
-- Robot Type: humanoid / quadruped / general
-- Simulator: MuJoCo / Isaac / Raisim / PyBullet / other / none
+- Category: control / RL / MPC / whole-body control / simulator / retargeting / motion generation / state estimation / dataset tooling / toolkit / viewer
+- Robot Type: humanoid / quadruped / biped / wheeled-legged / general (specify robot model in parentheses when targeted, e.g., humanoid (Unitree G1))
+- Simulator: Isaac Lab / Isaac Gym / MuJoCo / MJX / Genesis / Raisim / PyBullet / Pinocchio / general / none
 - Deploy: sim / hardware / both / browser / data
+- Paper: optional associated paper URL (omit when none)
 - Summary: concise long-term description
 - Notes: optional context, strengths, limitations, or related tools
 
@@ -43,6 +47,8 @@
 - Format: npz / csv / c3d / bvh / SMPL / video / hdf5 / pkl / pdf / other
 - Access: open / gated / registration / on request
 - License: ...
+- Paper: optional associated paper URL (omit when none)
+- Code: optional dataset loader or companion repository URL (omit when none)
 - Summary: concise long-term description
 - Notes: optional caveats, quality issues, or related papers and repos
 
@@ -75,6 +81,7 @@
 ### Institution / Company / Lab / Team
 - Type: PhD / RA / Internship / Research Engineer / Postdoc
 - Location: ...
+- Link: official posting or lab hiring page URL (omit only when no public URL exists)
 - Source: official website / careers page / X / LinkedIn / lab page
 - Deadline: YYYY-MM-DD / rolling / unknown
 - Topics: locomotion / humanoid / quadruped / RL / MPC / perception / robotics systems / manipulation
