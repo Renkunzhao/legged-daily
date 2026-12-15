@@ -951,7 +951,7 @@
 - Authors: Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, Koushil Sreenath
 - Topics: humanoid / differentiable world model / model-based learning / motion tracking / sim-to-real
 - Summary: Fits one differentiable world model from rigid-body simulator transitions and trains a general motion-tracking policy through analytic gradients over short imagined rollouts; transfers to a physical Unitree G1.
-- Notes: Accepted at CoRL 2026 (Oral), as stated on arXiv; proceedings publication was not verified. The paper reports surpassing its SONIC baseline return in 3 hours on one GPU, with 25 failures among 129,514 benchmark motions; these are paper-reported benchmark results. Project: https://supermimic.github.io/. Already included in the 2026-10-22 draft; retained here as a user-requested supplementary reference.
+- Notes: Accepted at CoRL 2026 (Oral), as stated on arXiv; proceedings publication was not verified. The paper reports surpassing its SONIC baseline return in 3 hours on one GPU, with 25 failures among 129,514 benchmark motions; these are paper-reported benchmark results. Project: https://supermimic.github.io/. Already included in the 2026-10-22 draft; retained here as a user-requested supplementary reference. Reading notes: [notes/supermimic.md](notes/supermimic.md).
 
 ### FIBER: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
 - Link: https://arxiv.org/abs/2610.24675
@@ -988,5 +988,26 @@
 - Topics: quadruped / biped / attention map encoding / uncertainty-aware mapping / RL / sim-to-real
 - Summary: AME-2 jointly learns local/global terrain features and attention encoding with an RL controller, plus uncertainty-aware depth-to-elevation mapping for robust traversal under occlusion and noise.
 - Notes: Separate work from the 2025 Science Robotics AME paper. Author publication list labels T-RO 2026, while an older ETH record still calls it a working paper. Initial arXiv submission: 2026-01-13.
+
+### MorphMimic: Morphology-Conditioned World Model and Policy Sharing Across Humanoids
+- Link: https://lzyang2000.github.io/morphmimic
+- Source: technical report (draft)
+- Date: 2026-10-25
+- Authors: Lizhi Yang, Fengze Xie, Yuyang Wang, Lu Gan, Yisong Yue, Aaron D. Ames
+- Project: https://lzyang2000.github.io/morphmimic
+- Topics: humanoid / cross-embodiment / differentiable world model / motion tracking / teleoperation
+- Summary: Extends SuperMimic to several humanoids (Unitree G1, AgiBot X2 Ultra, Booster T2) with one world model and one tracking policy conditioned on a physical descriptor of actuation, geometry and mass, a canonical joint layout, cross-robot latent-command alignment, and a five-point teleoperation interface.
+- Notes: Date is the PDF's creation date; no arXiv listing was found as of 2026-12-15. Reports that every shared configuration stays within 0.02 mean return of single-robot specialists on 128,786 common BONES-SEED clips, at 16.3 GPU-hours for the unified run versus 13.9 for three specialists; hardware results on G1 only. Reading notes: [notes/morphmimic.md](notes/morphmimic.md). Added by user request as a supplementary reference.
+
+### ∇Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation
+- Link: https://arxiv.org/abs/2610.41654
+- Source: arXiv
+- Date: 2026-10-30
+- Authors: Weyl Lu, Yubei Chen
+- Code: https://github.com/sailab-ai/NablaMimic
+- Project: https://sailab.ai/nablamimic/
+- Topics: humanoid / differentiable simulation / first-order policy learning / motion tracking / GPU simulation
+- Summary: Trains a humanoid motion tracker with exact simulator gradients from NablaEngine, a G1-specialized GPU re-implementation of MuJoCo dynamics with a hand-derived adjoint, stabilized by per-sample median-relative gradient clipping and regression onto gradient-derived action targets.
+- Notes: arXiv preprint (v2 2026-11-27); no accepted venue stated. Engine code: https://github.com/sailab-ai/NablaEngine. On LAFAN1 (40 clips, one GPU) it reports reaching SuperMimic's stated 3-hour score in 5.3 minutes and a 0.929 plateau; these are paper-reported results in the authors' physics. Reading notes: [notes/nablamimic.md](notes/nablamimic.md). Added by user request as a supplementary reference.
 
 </details>

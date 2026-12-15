@@ -25,6 +25,10 @@ This repository is intended to support **research discovery, orientation, toolki
 
 - [legged-daily/](legged-daily/) — dated daily updates and new findings
 
+## Reading Notes
+
+- [notes/](notes/README.md) — detailed reading notes for selected papers (summaries, results, caveats); each paper also has a short entry in [papers.md](papers.md)
+
 ## For AI Agents
 
 This repository can be used directly as an external knowledge base by research agents, community users' agents, and coding agents:

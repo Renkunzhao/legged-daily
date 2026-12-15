@@ -950,7 +950,7 @@
 - 作者： Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, Koushil Sreenath
 - 主题： 人形机器人 / 可微世界模型 / 基于模型的学习 / 动作跟踪 / 仿真到真机
 - 摘要： 利用刚体仿真器的状态转移训练统一可微世界模型，再通过短时想象轨迹的解析梯度训练通用动作跟踪策略，并迁移到真实 Unitree G1。
-- 备注： arXiv 明确注明已被 CoRL 2026 接收为 Oral；尚未核实正式论文集出版。论文报告单 GPU 训练 3 小时超过 SONIC 基线回报，在 129,514 段测试动作中失败 25 段；这些数字为论文报告的特定基准结果。项目：https://supermimic.github.io/。已出现在 2026-10-22 草稿中，本次按用户要求补充保留。
+- 备注： arXiv 明确注明已被 CoRL 2026 接收为 Oral；尚未核实正式论文集出版。论文报告单 GPU 训练 3 小时超过 SONIC 基线回报，在 129,514 段测试动作中失败 25 段；这些数字为论文报告的特定基准结果。项目：https://supermimic.github.io/。已出现在 2026-10-22 草稿中，本次按用户要求补充保留。阅读笔记：[notes/supermimic.md](notes/supermimic.md)。
 
 ### FIBER: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
 - 链接： https://arxiv.org/abs/2610.24675
@@ -987,5 +987,26 @@
 - 主题：四足 / 双足 / 注意力地图编码 / 不确定性感知建图 / 强化学习 / 仿真到真机
 - 摘要：AME-2 联合局部与全局地形特征、注意力编码和面向遮挡与噪声的学习式深度建图，使用统一 RL 框架实现敏捷、可泛化的真实机器人越障。
 - 备注：与 Science Robotics 2025 的 AME 是不同论文；作者个人论文列表标注 T-RO 2026，ETH 早期条目仍为 working paper。原始 arXiv 日期为 2026-01-13。
+
+### MorphMimic: Morphology-Conditioned World Model and Policy Sharing Across Humanoids
+- 链接：https://lzyang2000.github.io/morphmimic
+- 来源：技术报告（草稿）
+- 日期：2026-10-25
+- 作者：Lizhi Yang, Fengze Xie, Yuyang Wang, Lu Gan, Yisong Yue, Aaron D. Ames
+- 项目：https://lzyang2000.github.io/morphmimic
+- 主题：人形机器人 / 跨形态 / 可微世界模型 / 动作跟踪 / 遥操作
+- 摘要：把 SuperMimic 扩展到多台人形机器人（Unitree G1、AgiBot X2 Ultra、Booster T2）：一个世界模型和一个跟踪策略，以描述驱动、几何和质量的物理描述向量为条件，配合规范化关节布局、跨机器人隐命令对齐和五点遥操作接口。
+- 备注：日期取自 PDF 生成日期；截至 2026-12-15 未找到 arXiv 版本。论文报告在 128,786 段共有的 BONES-SEED 片段上，每种共享配置与单机专用模型的平均回报差距都在 0.02 以内；完全统一训练用 16.3 GPU 时，三个专用模型合计 13.9 GPU 时；真机只在 G1 上验证。阅读笔记：[notes/morphmimic.md](notes/morphmimic.md)。按用户要求作为补充参考加入。
+
+### ∇Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation
+- 链接：https://arxiv.org/abs/2610.41654
+- 来源：arXiv
+- 日期：2026-10-30
+- 作者：Weyl Lu, Yubei Chen
+- 代码：https://github.com/sailab-ai/NablaMimic
+- 项目：https://sailab.ai/nablamimic/
+- 主题：人形机器人 / 可微仿真 / 一阶策略学习 / 动作跟踪 / GPU 仿真
+- 摘要：用 NablaEngine 给出的仿真器精确梯度训练人形动作跟踪器。NablaEngine 是专为 G1 特化、在 GPU 上重写的 MuJoCo 动力学，带手推的伴随；训练靠逐样本相对中位数梯度裁剪和回归到梯度推出的动作目标保持稳定。
+- 备注：arXiv 预印本（v2 2026-11-27），未注明录用会议。引擎代码：https://github.com/sailab-ai/NablaEngine。在 LAFAN1（40 段、单卡）上，论文报告 5.3 分钟达到 SuperMimic 自报的 3 小时分数，平台 0.929；这些是在作者物理设定下的论文报告结果。阅读笔记：[notes/nablamimic.md](notes/nablamimic.md)。按用户要求作为补充参考加入。
 
 </details>

@@ -25,6 +25,10 @@
 
 - [legged-daily/](legged-daily/) — 按日期记录的每日更新和新发现
 
+## 阅读笔记
+
+- [notes/](notes/README.md) — 精选论文的详细阅读笔记（内容概括、结果、注意事项）；每篇论文在 [papers.md](papers.md) 中另有简短条目
+
 ## 供 AI Agent 使用
 
 本仓库可直接作为研究 Agent、社区其他用户 Agent 以及编程 Agent 的外部资源库：

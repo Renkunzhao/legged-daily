@@ -29,3 +29,4 @@
 - [Agent Instructions (AGENTS.md)](https://raw.githubusercontent.com/Renkunzhao/legged-daily/main/AGENTS.md) (`AGENTS.md`): Repository overview, read-only retrieval defaults, and write guardrails.
 - [Source Watchlist](https://raw.githubusercontent.com/Renkunzhao/legged-daily/main/source-watchlist.md) (`source-watchlist.md`): Aggregator RSS feeds, community channels, and non-lab/non-venue sources.
 - [Daily Logs](https://github.com/Renkunzhao/legged-daily/tree/main/legged-daily) (`legged-daily/`): Confirmed dated logs (`legged-daily/YYYY-MM-DD.md`).
+- [Reading Notes](https://raw.githubusercontent.com/Renkunzhao/legged-daily/main/notes/README.md) (`notes/`): Detailed per-paper reading notes (`notes/<slug>.md`: summary, key concepts, reported results, reading caveats). Use them for depth after finding the short entry in `papers.md`.

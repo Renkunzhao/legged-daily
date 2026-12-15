@@ -12,6 +12,14 @@ These repository-level instructions are **platform-independent** and do not depe
 - `papers.md`, `repos.md`, `datasets.md`, `labs.md`, `jobs.md` — canonical English master lists
 - `legged-daily/YYYY-MM-DD.md` — confirmed daily logs; `templates/` — daily template
 - `drafts/` — preview drafts awaiting confirmation; `zh/` — Chinese mirrors
+- `notes/<slug>.md` — detailed per-paper reading notes (bilingual, mirrored under `zh/notes/`); index in `notes/README.md`
+- `ideas.md` / `ideas/` — **local-only** research ideas in Chinese; listed in `.gitignore`, never staged, committed, or pushed
+
+## Reading Notes and Local Ideas
+
+- When the user reads a paper with an agent, keep the paper's short entry in `papers.md` / `zh/papers.md` and put the longer discussion in `notes/<slug>.md` / `zh/notes/<slug>.md`; link the note from the entry's `- Notes:` line and from `notes/README.md`.
+- Notes are public: record what the paper states and general reading caveats only. Keep private or unpublished project details (internal experiments, hardware measurements, submission plans) out of `notes/`.
+- Research ideas, project-specific takeaways, and decisions go to the local, git-ignored `ideas.md` in Chinese only. Never add it to git, and never copy its contents into tracked files without the user's explicit request.
 
 ## Default Read-Only Retrieval
 
@@ -34,7 +42,7 @@ Apply these invariants whenever modifying any repository files:
 5. When working exclusively through an API without a local checkout, read the target branch's latest commit and file contents before preparing changes, and use the API's revision checks to avoid overwriting concurrent updates.
 
 ### Bilingual Repository Policy
-- Maintain **English and Chinese in parallel** for every content file (`README.md`, master lists, daily logs, templates, drafts). Single-language exceptions: `AGENTS.md`, `llms.txt`, `skills/`, `.agents/`, `backup.md`, and `source-watchlist.md`.
+- Maintain **English and Chinese in parallel** for every content file (`README.md`, master lists, daily logs, reading notes under `notes/`, templates, drafts). Single-language exceptions: `AGENTS.md`, `llms.txt`, `skills/`, `.agents/`, `backup.md`, `source-watchlist.md`, and the untracked local `ideas.md` (Chinese only).
 - Mirror paths under `zh/` (e.g., `papers.md` ↔ `zh/papers.md`, `legged-daily/YYYY-MM-DD.md` ↔ `zh/legged-daily/YYYY-MM-DD.md`), creating missing mirror directories as needed.
 - Start every bilingual file with the exact Line-1 language switch before the H1 title:
   - English: `**English** | [中文](<relative-path-to-zh-mirror>)`
