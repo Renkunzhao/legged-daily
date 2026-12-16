@@ -19,6 +19,18 @@
 - 摘要： 大规模人体动作库，其 G1 retarget 版本（由 NVIDIA 提供）是 SONIC 和 SuperMimic 的训练数据。
 - 备注： SuperMimic 过滤后保留 129,514 条（264.56 h）用于平地跟踪。[MorphMimic](notes/morphmimic.md) 离线生成各机型动作库。[CanonMimic](notes/canonmimic.md) 使用 120,700 条训练动作（246 h），训练时通过 GPU 在线求解 IK。
 
+### DynaMimic A3
+- Link: https://github.com/AgibotTech/Dynamimic/releases/tag/v1.0.0
+- Category: 机器人动作
+- Subject: AgiBot A3 (29 DoF)
+- Content: 50 Hz 的 LAFAN1 动作 60 条、跑酷动作 22 条、GRAIL 动作 9,736 条
+- Format: NumPy 动作数组、JSON 清单和 NPZ 地形高度场
+- Access: GitHub Releases 公开下载，附 SHA-256 校验值
+- License: 发布页未单列数据包许可。需核对各来源条款，包括 LAFAN1 的 CC BY-NC-ND 4.0。
+- Paper: https://arxiv.org/abs/2611.32944
+- Code: https://github.com/AgibotTech/Dynamimic
+- Summary: 供 A3 在平地、跑酷与多种地形上对比动作跟踪和动力学预测的共用参考数据。
+
 ### unilab-motions
 - 链接： https://huggingface.co/datasets/unilabsim/unilab-motions
 - 类别： 机器人动作

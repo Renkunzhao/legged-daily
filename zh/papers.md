@@ -8,6 +8,15 @@
 <details>
 <summary><strong>基础资料</strong></summary>
 
+### Learning One Representation to Optimize All Rewards
+- Link: https://arxiv.org/abs/2103.07945
+- Source: arXiv
+- Date: 2021-03-14
+- Authors: Ahmed Touati, Yann Ollivier
+- Topics: 无监督强化学习 / 前向与后向表示 / 零样本控制
+- Summary: 将未来状态的折扣访问分布分解成两个学习得到的映射。训练结束后，可以用后向映射将新奖励转换为策略的任务向量。
+- Notes: 最优性结论依赖精确表示。[Meta Motivo 笔记](notes/meta-motivo.md)介绍如何在此基础上引入动作先验。
+
 ### Rigid Body Dynamics Algorithms
 - Link: resources/books/Rigid%20Body%20Dynamics%20Algorithms.pdf
 - Source: book
@@ -78,6 +87,35 @@
 
 <details>
 <summary><strong>物理角色动画</strong></summary>
+
+### AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control
+- Link: https://arxiv.org/abs/2104.02180
+- Source: arXiv
+- Date: 2021-04-05
+- Authors: Xue Bin Peng, Ze Ma, Pieter Abbeel, Sergey Levine, Angjoo Kanazawa
+- Topics: 角色动画 / 对抗模仿 / 动作先验
+- Summary: AMP 让判别器区分动捕片段和仿真角色的相邻状态变化，将判别器提供的风格奖励与任务奖励结合。
+- Notes: 角色在完成任务时可以选择动作。仅凭风格得分无法确定角色复现了哪条示范或哪一帧。
+
+### ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters
+- Link: https://arxiv.org/abs/2205.01906
+- Source: arXiv
+- Date: 2022-05-04
+- Authors: Xue Bin Peng, Yunrong Guo, Lina Halper, Sergey Levine, Sanja Fidler
+- Code: https://github.com/nv-tlabs/ASE
+- Topics: 角色动画 / 对抗模仿 / 技能嵌入
+- Summary: ASE 结合对抗模仿与无监督强化学习，在未按技能分段的动作库上预训练控制器。下游策略通过选择隐向量来调用技能。
+- Notes: 对照 AMP 的风格奖励，关注 ASE 的高层策略如何主动选择行为。
+
+### Zero-Shot Whole-Body Humanoid Control via Behavioral Foundation Models
+- Link: https://arxiv.org/abs/2504.11054
+- Source: ICLR 2025
+- Date: 2025-04-15
+- Authors: Andrea Tirinzoni, Ahmed Touati, Jesse Farebrother, Mateusz Guzek, Anssi Kanervisto, Yingchen Xu, Alessandro Lazaric, Matteo Pirotta
+- Code: https://github.com/facebookresearch/metamotivo
+- Topics: 行为基础模型 / FB-CPR / 动作先验
+- Summary: Meta Motivo 把前向与后向表示同以行为向量为条件的模仿学习结合起来。仿真中的 SMPL 人形角色可接收动作、目标和奖励三类提示。
+- Notes: AMASS 提供动作先验，实验对象为虚拟角色。[阅读笔记](notes/meta-motivo.md)
 
 ### Neural probabilistic motor primitives for humanoid control
 - 链接： https://arxiv.org/abs/1811.11711
@@ -184,6 +222,117 @@
 
 <details>
 <summary><strong>人形机器人运动</strong></summary>
+
+### BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning
+- Link: https://arxiv.org/abs/2511.04131
+- Source: ICLR 2026
+- Date: 2025-11-06
+- Authors: Yitang Li, Zhengyi Luo, Tonghe Zhang, Cunxi Dai, Anssi Kanervisto, Andrea Tirinzoni, Haoyang Weng, Kris Kitani, Mateusz Guzek, Ahmed Touati, Alessandro Lazaric, Matteo Pirotta, Guanya Shi
+- Code: https://github.com/LeCAR-Lab/BFM-Zero
+- Project: https://lecar-lab.github.io/BFM-Zero/
+- Topics: 人形机器人 / 行为基础模型 / 零样本控制
+- Summary: 将前向与后向表示学习、条件风格判别器和辅助惩罚结合起来。一套策略在宇树 G1 上接收动作跟踪、目标到达和奖励优化三类提示。
+- Notes: 第 3 节使用已重定向到 G1 的 40 条 LAFAN1 动作。论文区分零样本推断和借助仿真额外优化提示向量的结果。[阅读笔记](notes/bfm-zero.md)
+
+### From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance
+- Link: https://arxiv.org/abs/2510.14952
+- Source: arXiv
+- Date: 2025-10-16
+- Authors: Zhe Li, Cheng Chi, Yangyang Wei, Boan Zhu, Yibo Peng, Tao Huang, Pengwei Wang, Zhongyuan Wang, Shanghang Zhang, Chang Xu
+- Topics: 人形机器人 / 语言条件控制 / 策略蒸馏
+- Summary: RoboGhost 将文本转换为动作隐向量。部署时，扩散学生策略结合隐向量和观测历史生成机器人指令，省去在线重定向。
+- Notes: arXiv v2 的图 2 和第 3.3 节显示，训练阶段使用了重定向数据和学习跟踪参考动作的教师策略。[阅读笔记](notes/roboghost.md)
+
+### [已撤回] Beyond Retargeting: Low-Latency and Robust Humanoid Whole-Body Teleoperation with Learned Atomic Motion Primitives
+- Link: https://arxiv.org/abs/2610.07891
+- Source: arXiv
+- Date: 2026-10-06
+- Authors: Xiayan Xu, Jiyu Yu, Xingzhou Chen, Siyi Qian, Zongyu Ma, Lilu Liu, Ling Shi, Haodong Zhang
+- Topics: 人形机器人 / 遥操作 / 策略蒸馏
+- Summary: **作者已于 2026-11-09 撤回。** 初版描述了直接从人体观测生成控制动作的学生策略，教师策略使用重定向片段训练。
+- Notes: arXiv 撤回说明提及数据使用许可与内部开源合规审查尚待完成。仅保留为历史背景，性能结果不纳入比较。
+
+### TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback
+- Link: https://arxiv.org/abs/2612.16392
+- Source: arXiv
+- Date: 2026-12-10
+- Authors: Tianyu Xiong, Yi Lu, Qingrui Zhao, Xiao-Xiao Long, Qiu Shen, Xun Cao
+- Topics: 人形机器人 / 动作修正 / 可微世界模型
+- Summary: 固定根轨迹，将执行误差通过冻结的跟踪器和学习得到的世界模型反传，修正关节参考。训练后的网络通过一次前向推理完成修正。
+- Notes: [表 S5](https://arxiv.org/pdf/2612.16392#page=16) 中，仅用残差模块时，LAFAN1 S5 平均刚体位置误差从 177.58 降至 167.56 mm。2,232 个窗口中，完成数仅从 1,942 增至 1,944。评测使用 MuJoCo 中的 G1 仿真模型。
+
+### Trust What Repeats: Capped World-Model Policy Gradients for Humanoid Motion Tracking
+- Link: https://arxiv.org/abs/2611.27648
+- Source: arXiv
+- Date: 2026-11-20
+- Authors: Xuzhe Dang, Stefan Edelkamp
+- Code: https://github.com/XZDang13/trustmimic
+- Topics: 人形机器人 / 动作跟踪 / 世界模型梯度
+- Summary: 在 G1 上检验想象轨迹的梯度能否预测动作变化在仿真器中的实际效果。以批次中位数的倍数为上限，裁剪每条轨迹的动作梯度范数，并调整采样。
+- Notes: 论文检验了 SuperMimic 跟踪器的动作梯度。对参考轨迹求导时的梯度可靠性仍需单独验证。
+
+### Make Tracking Easy: Neural Motion Retargeting for Humanoid Whole-body Control
+- Link: https://arxiv.org/abs/2603.22201
+- Source: arXiv
+- Date: 2026-03-23
+- Authors: Qingrui Zhao, Kaiyue Yang, Xiyu Wang, Shiqi Zhao, Yi Lu, Xinfang Zhang, Qiu Shen, Xiao-Xiao Long, Xun Cao
+- Code: https://github.com/NJU3DV-HumanoidGroup/MakeTrackingEasy
+- Project: https://nju3dv-humanoidgroup.github.io/nmr.github.io/
+- Topics: 人形机器人 / 神经网络重定向 / 物理监督
+- Summary: NMR 将人体动作聚类，用强化学习专家修复含噪示范，再用所得轨迹监督 CNN–Transformer 对整段动作进行重定向。
+- Notes: 可与 SMR 对照训练标签的生成方式以及推理时是否需要未来帧。
+
+### SMR: Learning Streaming Motion Retargeting from Human Motion Semantics
+- Link: https://arxiv.org/abs/2610.29169
+- Source: arXiv
+- Date: 2026-10-21
+- Authors: Chun Gu, Juntong Zhang, Jingyu Li, Li Zhang
+- Project: https://logosintelligencelab.github.io/SMR/
+- Topics: 人形机器人 / 流式重定向 / 模仿学习
+- Summary: 物理仿真中的专家跟踪人体关键点、朝向和速度。因果 Transformer 从筛选后的成功执行轨迹中学习，仅依靠当前帧与历史帧完成流式重定向。
+- Notes: 注意区分专家接收的任务空间目标和学生生成的机器人关节参考。论文使用同一个下游控制器评测不同方法的输出。
+
+### SPARK: Skeleton-Parameter Aligned Retargeting on Humanoid Robots with Kinodynamic Trajectory Optimization
+- Link: https://arxiv.org/abs/2603.11480
+- Source: arXiv
+- Date: 2026-03-12
+- Authors: Hanwen Wang, Qiayuan Liao, Bike Zhang, Kunzhao Ren, Koushil Sreenath, Xiaobin Xiong
+- Topics: 人形机器人 / 骨架对齐 / 运动学与动力学联合轨迹优化
+- Summary: 先将人体骨架标定到目标机器人尺寸，再通过运动学优化和逆动力学逐步构造初值，最后联合优化机器人运动和关节力矩。
+- Notes: 该方法同时输出状态轨迹与力矩曲线。可对照 Roto，逐阶段检查引入了哪些约束。
+
+### DynaRetarget: Dynamically-Feasible Retargeting using Sampling-Based Trajectory Optimization
+- Link: https://arxiv.org/abs/2602.06827
+- Source: arXiv
+- Date: 2026-02-06
+- Authors: Victor Dhedin, Ilyass Taouil, Shafeef Omar, Dian Yu, Kun Tao, Angela Dai, Majid Khadiv
+- Topics: 人形机器人 / 移动操作 / 基于采样的轨迹优化
+- Summary: 在仿真中采样候选控制序列，逐步推进优化时域，修正长时人形机器人与物体交互中的运动学参考轨迹。
+- Notes: 作者评测了数百条示范，并在相同跟踪目标下改变物体质量、尺寸与几何形状。
+
+### DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking
+- Link: https://arxiv.org/abs/2611.32944
+- Source: arXiv
+- Date: 2026-11-24
+- Authors: Chaoyue Xing, Linyi Huang, Yiting He, Yixuan Yin, Siqi Hou, Yi Zhang, Liyuan Pan, Miaomiao Liu, Daqi Liu
+- Code: https://github.com/AgibotTech/Dynamimic
+- Project: https://xccyue.github.io/DynaMimic-site/
+- Dataset: https://github.com/AgibotTech/Dynamimic/releases/tag/v1.0.0
+- Topics: 人形机器人 / 可微世界模型 / 接触动力学 / 动作跟踪
+- Summary: 网络预测候选支撑连杆上的接触力与力矩，以及残差广义力。世界模型将预测结果代入拉格朗日正动力学方程，推进机器人状态。
+- Notes: 作者报告，在 60 段完整的 LAFAN1 动作上，平均关节位置误差比 SuperMimic 低 18.6%。智元 A3 真机演示包括倒地起身、侧手翻和撑箱腾越。[阅读笔记](notes/dynamimic.md)。
+
+### Super Visual Mimic: Learning Perceptive Humanoid Control in Hours
+- Link: https://supervisualmimic.github.io/SuperVisualMimic.pdf
+- Source: 项目预印本
+- Date: 2026-12-15
+- Authors: Yilang Liu, Haoxiang You, Xihang Yu, Eric Yang Yu, Yandong Ji, Songyuan Zhang, Chuchu Fan, Ian Abraham
+- Code: https://github.com/SuperVisualMimic/SuperVisualMimic
+- Project: https://supervisualmimic.github.io/
+- Dataset: https://github.com/SuperVisualMimic/SuperVisualMimic/blob/main/docs/DATA.md
+- Topics: 人形机器人 / 深度视觉 / 跑酷 / 地形感知世界模型
+- Summary: 利用地形感知的可微世界模型，在同一阶段联合训练使用特权信息的动作跟踪器和深度视觉策略。两者共享运动解码器，并对齐隐空间指令。
+- Notes: 日期取自项目 PDF 元数据。论文报告从 MuJoCo Warp 迁移到 MuJoCo、Genesis 与 Isaac Sim 的结果。作者将 G1 真机结果列为待发布。
 
 ### CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids
 - Link: https://arxiv.org/abs/2612.17317
@@ -439,6 +588,27 @@
 
 <details>
 <summary><strong>人形导航与移动操作</strong></summary>
+
+### Workhorse: Learning Robust Whole-Body Humanoid Loco-Manipulation from Human Data
+- Link: https://arxiv.org/abs/2610.09117
+- Source: arXiv
+- Date: 2026-10-06
+- Authors: Songbo Hu, Qiayuan Liao, Yufeng Chi, Kevin Zakka, Yakun Sophia Shao, Pieter Abbeel, Koushil Sreenath
+- Project: https://hybridrobotics.github.io/workhorse/
+- Topics: 人形机器人 / 移动操作 / 稀疏跟踪
+- Summary: 分别训练视觉规划器与全身跟踪器，两者共用人体示范中躯干、双腕和双脚的位姿。作者在 G1 真机上演示了搬箱。
+- Notes: 第 IV-C.1 节说明逆运动学如何为风格奖励、回合初态和图像编辑提供姿态。[阅读笔记](notes/workhorse.md)
+
+### Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation
+- Link: https://arxiv.org/abs/2611.00193
+- Source: arXiv
+- Date: 2026-10-30
+- Authors: Archon Robotics
+- Code: https://github.com/ArchonRobotics/anchor
+- Project: https://www.archon.tech/research/anchor1
+- Topics: 人形机器人 / 全身操作 / 稀疏动作跟踪 / 遥操作
+- Summary: 通过标定后的稀疏人体动作目标为机器人保留关节协调自由度。控制器把跟踪误差直接送入动作解码器，将误差反馈与动作编码分开。
+- Notes: 在仿真与宇树 G1 真机上评测精度、持续执行稳定性和可达性。使用稀疏指令时，无需在线进行关节空间重定向。
 
 ### Learning to Evolve: Multi-modal Interactive Fields for Robust Humanoid Navigation in Dynamic Environments
 - Link: https://arxiv.org/abs/2605.21935

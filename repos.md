@@ -247,6 +247,15 @@
 - Summary: Uses Newton and Warp to retarget SOMA BVH clips to humanoid joint trajectories, stabilize foot contacts and export robot CSV files.
 - Notes: Apache-2.0. [Batch mode](https://github.com/NVIDIA/soma-retargeter/blob/main/documentation/batch-retargeting.md) processes multiple motions for one target robot. MorphMimic uses it for X2 Ultra and T2.
 
+### Roto
+- Link: https://github.com/qiayuanl/roto
+- Category: retargeting / trajectory optimization
+- Robot Type: humanoid (Unitree G1, AgiBot A3 Ultra)
+- Simulator: MuJoCo
+- Deploy: data
+- Summary: Refines a framewise initialization with one SQP solve over the entire clip. Tracks surface points and normals while enforcing joint, tendon, speed and ground constraints.
+- Notes: Apache-2.0. The [formulation](https://github.com/qiayuanl/roto/blob/main/docs/formulation.md) couples poses across time without enforcing rigid-body dynamics or torque limits. Supports SOMA BVH and PARC inputs.
+
 ### GMR-GPU
 - Link: https://github.com/Vansh404/gmr-gpu
 - Category: retargeting
@@ -507,6 +516,36 @@
 - Paper: https://arxiv.org/abs/2610.28480
 - Summary: Official implementation for fitting differentiable dynamics and training a motion tracker through short imagined rollouts. Includes policy export to ONNX.
 - Notes: Apache-2.0. Training uses [mjlab_research](https://github.com/HybridRobotics/mjlab_research).
+
+### DynaMimic
+- Link: https://github.com/AgibotTech/Dynamimic
+- Category: RL / whole-body control
+- Robot Type: humanoid (AgiBot A3, 29 DoF)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2611.32944
+- Summary: Trains and evaluates DynaMimic and SuperMimic on the same A3 simulation stack. Includes full-clip tracking and world-model prediction tests with shared action sequences.
+- Notes: Apache-2.0 code. The [50 Hz A3 data](datasets.md#dynamimic-a3) cover flat ground and terrain. Hard-18 overlaps the LAFAN1 training motions.
+
+### SuperVisualMimic
+- Link: https://github.com/SuperVisualMimic/SuperVisualMimic
+- Category: RL / whole-body control
+- Robot Type: humanoid (Unitree G1)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Paper: https://supervisualmimic.github.io/SuperVisualMimic.pdf
+- Summary: Trains a depth-based G1 parkour policy on Parkour16 or PHP5. Includes distillation and PPO baselines and a [browser demo](https://supervisualmimic.github.io/#demo).
+- Notes: Apache-2.0 code. The [data guide](https://github.com/SuperVisualMimic/SuperVisualMimic/blob/main/docs/DATA.md) documents the motion splits and terrain variants. The training package omits pretrained SuperVisualMimic weights.
+
+### Anchor 1
+- Link: https://github.com/ArchonRobotics/anchor
+- Category: whole-body control / toolkit
+- Robot Type: humanoid (Unitree G1)
+- Simulator: MuJoCo
+- Deploy: both
+- Paper: https://arxiv.org/abs/2611.00193
+- Summary: Deployment tools for controlling G1 with sparse motion targets or motion tokens. Includes MuJoCo simulation, PICO and PN Link teleoperation, and demonstration recording.
+- Notes: Archon releases the code under Apache-2.0. Its [policy weights](https://huggingface.co/ArchonRobotics/anchor) and model-specific deployment metadata use CC BY-NC 4.0.
 
 ### MorphMimic
 - Link: https://github.com/lzyang2000/morphmimic

@@ -19,6 +19,18 @@
 - Summary: Large human-motion library whose G1 retargets (provided by NVIDIA) are the training data of SONIC and SuperMimic.
 - Notes: SuperMimic filters it to 129,514 clips (264.56 h) for flat-ground tracking. [MorphMimic](notes/morphmimic.md) prepares separate libraries offline. [CanonMimic](notes/canonmimic.md) uses 120,700 training clips (246 h) with online GPU IK.
 
+### DynaMimic A3
+- Link: https://github.com/AgibotTech/Dynamimic/releases/tag/v1.0.0
+- Category: robot motion
+- Subject: AgiBot A3 (29 DoF)
+- Content: 60 LAFAN1 motions, 22 parkour clips and 9,736 GRAIL clips at 50 Hz
+- Format: NumPy motion arrays, JSON manifests and NPZ terrain heightfields
+- Access: open GitHub release archives with SHA-256 checksums
+- License: Separate archive license not stated in the release. Check upstream terms for each source, including LAFAN1 (CC BY-NC-ND 4.0).
+- Paper: https://arxiv.org/abs/2611.32944
+- Code: https://github.com/AgibotTech/Dynamimic
+- Summary: Shared A3 references for comparing tracking and dynamics prediction across flat ground, parkour and varied terrain.
+
 ### unilab-motions
 - Link: https://huggingface.co/datasets/unilabsim/unilab-motions
 - Category: robot motion

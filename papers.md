@@ -8,6 +8,15 @@
 <details>
 <summary><strong>Basics</strong></summary>
 
+### Learning One Representation to Optimize All Rewards
+- Link: https://arxiv.org/abs/2103.07945
+- Source: arXiv
+- Date: 2021-03-14
+- Authors: Ahmed Touati, Yann Ollivier
+- Topics: unsupervised RL / forward-backward representations / zero-shot control
+- Summary: Factors discounted future state occupancy into two learned maps. A reward supplied after training selects a policy using the backward map.
+- Notes: The optimality result assumes an exact representation. See [Meta Motivo](notes/meta-motivo.md) for the extension to motion priors.
+
 ### Rigid Body Dynamics Algorithms
 - Link: resources/books/Rigid%20Body%20Dynamics%20Algorithms.pdf
 - Source: book
@@ -78,6 +87,35 @@
 
 <details>
 <summary><strong>Physics-based Character Animation</strong></summary>
+
+### AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control
+- Link: https://arxiv.org/abs/2104.02180
+- Source: arXiv
+- Date: 2021-04-05
+- Authors: Xue Bin Peng, Ze Ma, Pieter Abbeel, Sergey Levine, Angjoo Kanazawa
+- Topics: character animation / adversarial imitation / motion prior
+- Summary: AMP trains a discriminator on transitions from motion clips and simulated characters. A style reward from the discriminator complements the task reward.
+- Notes: A character can choose how to move while pursuing a goal. The style score alone does not identify a particular clip or phase.
+
+### ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters
+- Link: https://arxiv.org/abs/2205.01906
+- Source: arXiv
+- Date: 2022-05-04
+- Authors: Xue Bin Peng, Yunrong Guo, Lina Halper, Sergey Levine, Sanja Fidler
+- Code: https://github.com/nv-tlabs/ASE
+- Topics: character animation / adversarial imitation / skill embeddings
+- Summary: ASE combines adversarial imitation and unsupervised reinforcement learning to pretrain a controller on unsegmented clips. Downstream policies reuse skills by choosing latent codes.
+- Notes: Compare AMP’s style signal with the control over behavior available to a higher-level policy in ASE.
+
+### Zero-Shot Whole-Body Humanoid Control via Behavioral Foundation Models
+- Link: https://arxiv.org/abs/2504.11054
+- Source: ICLR 2025
+- Date: 2025-04-15
+- Authors: Andrea Tirinzoni, Ahmed Touati, Jesse Farebrother, Mateusz Guzek, Anssi Kanervisto, Yingchen Xu, Alessandro Lazaric, Matteo Pirotta
+- Code: https://github.com/facebookresearch/metamotivo
+- Topics: behavioral foundation models / FB-CPR / motion priors
+- Summary: Meta Motivo combines forward-backward representations with imitation conditioned on a behavior vector. A simulated SMPL humanoid responds to motions, goals and rewards.
+- Notes: AMASS supplies the motion prior. The experiments concern a virtual character. [Reading notes](notes/meta-motivo.md).
 
 ### Neural probabilistic motor primitives for humanoid control
 - Link: https://arxiv.org/abs/1811.11711
@@ -184,6 +222,117 @@
 
 <details>
 <summary><strong>Humanoid Locomotion</strong></summary>
+
+### BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning
+- Link: https://arxiv.org/abs/2511.04131
+- Source: ICLR 2026
+- Date: 2025-11-06
+- Authors: Yitang Li, Zhengyi Luo, Tonghe Zhang, Cunxi Dai, Anssi Kanervisto, Andrea Tirinzoni, Haoyang Weng, Kris Kitani, Mateusz Guzek, Ahmed Touati, Alessandro Lazaric, Matteo Pirotta, Guanya Shi
+- Code: https://github.com/LeCAR-Lab/BFM-Zero
+- Project: https://lecar-lab.github.io/BFM-Zero/
+- Topics: humanoid / behavioral foundation models / zero-shot control
+- Summary: Combines forward-backward learning, a conditional style discriminator and auxiliary penalties. A single policy accepts prompts for tracking, reaching and reward optimization on a Unitree G1.
+- Notes: Section 3 uses 40 LAFAN1 motions retargeted to G1. The paper reports zero-shot inference and additional simulator-based prompt optimization separately. [Reading notes](notes/bfm-zero.md).
+
+### From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance
+- Link: https://arxiv.org/abs/2510.14952
+- Source: arXiv
+- Date: 2025-10-16
+- Authors: Zhe Li, Cheng Chi, Yangyang Wei, Boan Zhu, Yibo Peng, Tao Huang, Pengwei Wang, Zhongyuan Wang, Shanghang Zhang, Chang Xu
+- Topics: humanoid / language-conditioned control / policy distillation
+- Summary: RoboGhost converts text into motion latents. A diffusion student uses the latents and observation history to produce robot commands without online retargeting.
+- Notes: Figure 2 and §3.3 of arXiv v2 show a retargeted dataset and a teacher trained to track reference motions. [Reading notes](notes/roboghost.md).
+
+### [Withdrawn] Beyond Retargeting: Low-Latency and Robust Humanoid Whole-Body Teleoperation with Learned Atomic Motion Primitives
+- Link: https://arxiv.org/abs/2610.07891
+- Source: arXiv
+- Date: 2026-10-06
+- Authors: Xiayan Xu, Jiyu Yu, Xingzhou Chen, Siyi Qian, Zongyu Ma, Lilu Liu, Ling Shi, Haodong Zhang
+- Topics: humanoid / teleoperation / policy distillation
+- Summary: **Withdrawn on 2026-11-09.** Version 1 described a student mapping human observations to actions and a teacher trained on retargeted clips.
+- Notes: The arXiv notice cites pending data-use permission and internal open-source compliance review. Historical context only. Exclude the reported performance from comparisons.
+
+### TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback
+- Link: https://arxiv.org/abs/2612.16392
+- Source: arXiv
+- Date: 2026-12-10
+- Authors: Tianyu Xiong, Yi Lu, Qingrui Zhao, Xiao-Xiao Long, Qiu Shen, Xun Cao
+- Topics: humanoid / motion refinement / differentiable world model
+- Summary: Backpropagates execution errors through a frozen tracker and a learned world model to refine joint references while keeping the root path fixed. A trained network applies the edits in one forward pass.
+- Notes: In [Table S5](https://arxiv.org/pdf/2612.16392#page=16), the residual-only model reduces mean body position error on LAFAN1 S5 from 177.58 to 167.56 mm. Completed windows change only from 1,942 to 1,944 of 2,232. The authors evaluate a Unitree G1 in MuJoCo simulation.
+
+### Trust What Repeats: Capped World-Model Policy Gradients for Humanoid Motion Tracking
+- Link: https://arxiv.org/abs/2611.27648
+- Source: arXiv
+- Date: 2026-11-20
+- Authors: Xuzhe Dang, Stefan Edelkamp
+- Code: https://github.com/XZDang13/trustmimic
+- Topics: humanoid / motion tracking / world-model gradients
+- Summary: Tests whether gradients from imagined G1 rollouts predict the effect of action changes in the simulator. Caps each rollout’s action-gradient norm relative to the batch median and adjusts sampling.
+- Notes: The paper tests action gradients in a SuperMimic tracker. Its evidence concerns policy optimization and does not establish the accuracy of gradients with respect to reference motions.
+
+### Make Tracking Easy: Neural Motion Retargeting for Humanoid Whole-body Control
+- Link: https://arxiv.org/abs/2603.22201
+- Source: arXiv
+- Date: 2026-03-23
+- Authors: Qingrui Zhao, Kaiyue Yang, Xiyu Wang, Shiqi Zhao, Yi Lu, Xinfang Zhang, Qiu Shen, Xiao-Xiao Long, Xun Cao
+- Code: https://github.com/NJU3DV-HumanoidGroup/MakeTrackingEasy
+- Project: https://nju3dv-humanoidgroup.github.io/nmr.github.io/
+- Topics: humanoid / neural retargeting / physics supervision
+- Summary: NMR clusters human motions and trains reinforcement learning experts to refine noisy demonstrations. The resulting trajectories supervise a CNN–Transformer that retargets whole sequences.
+- Notes: Compare with SMR on two choices that affect deployment cost, namely how training targets are produced and whether the model needs future frames.
+
+### SMR: Learning Streaming Motion Retargeting from Human Motion Semantics
+- Link: https://arxiv.org/abs/2610.29169
+- Source: arXiv
+- Date: 2026-10-21
+- Authors: Chun Gu, Juntong Zhang, Jingyu Li, Li Zhang
+- Project: https://logosintelligencelab.github.io/SMR/
+- Topics: humanoid / streaming retargeting / imitation learning
+- Summary: Physics experts track human landmarks, orientations and velocities in simulation. A causal Transformer learns from the successful, filtered executions to retarget incoming motion without future frames.
+- Notes: Compare the expert’s task-space targets with the student’s robot joint references. The paper evaluates the outputs under a common downstream controller.
+
+### SPARK: Skeleton-Parameter Aligned Retargeting on Humanoid Robots with Kinodynamic Trajectory Optimization
+- Link: https://arxiv.org/abs/2603.11480
+- Source: arXiv
+- Date: 2026-03-12
+- Authors: Hanwen Wang, Qiayuan Liao, Bike Zhang, Kunzhao Ren, Koushil Sreenath, Xiaobin Xiong
+- Topics: humanoid / skeleton alignment / kinodynamic trajectory optimization
+- Summary: Calibrates a human skeleton to the robot’s dimensions, then uses kinematic optimization and inverse dynamics to initialize a joint optimization of robot motion and torques.
+- Notes: The method outputs both state trajectories and torque profiles. Compare the constraints enforced at each stage with those in Roto.
+
+### DynaRetarget: Dynamically-Feasible Retargeting using Sampling-Based Trajectory Optimization
+- Link: https://arxiv.org/abs/2602.06827
+- Source: arXiv
+- Date: 2026-02-06
+- Authors: Victor Dhedin, Ilyass Taouil, Shafeef Omar, Dian Yu, Kun Tao, Angela Dai, Majid Khadiv
+- Topics: humanoid / loco-manipulation / sampling-based trajectory optimization
+- Summary: Refines kinematic trajectories by sampling candidate controls in simulation and progressively advancing the optimization horizon for long humanoid–object interactions.
+- Notes: The authors evaluate hundreds of demonstrations and vary object mass, size and geometry under a common tracking objective.
+
+### DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking
+- Link: https://arxiv.org/abs/2611.32944
+- Source: arXiv
+- Date: 2026-11-24
+- Authors: Chaoyue Xing, Linyi Huang, Yiting He, Yixuan Yin, Siqi Hou, Yi Zhang, Liyuan Pan, Miaomiao Liu, Daqi Liu
+- Code: https://github.com/AgibotTech/Dynamimic
+- Project: https://xccyue.github.io/DynaMimic-site/
+- Dataset: https://github.com/AgibotTech/Dynamimic/releases/tag/v1.0.0
+- Topics: humanoid / differentiable world model / contact dynamics / motion tracking
+- Summary: Predicts contact forces and moments at candidate support links plus a residual generalized force. The world model passes these predictions through Lagrangian forward dynamics to advance the robot state.
+- Notes: The authors report 18.6% lower mean per-joint position error than SuperMimic on 60 full LAFAN1 motions. Real AgiBot A3 demonstrations include getting up, a cartwheel and a box vault. [Reading notes](notes/dynamimic.md).
+
+### Super Visual Mimic: Learning Perceptive Humanoid Control in Hours
+- Link: https://supervisualmimic.github.io/SuperVisualMimic.pdf
+- Source: project preprint
+- Date: 2026-12-15
+- Authors: Yilang Liu, Haoxiang You, Xihang Yu, Eric Yang Yu, Yandong Ji, Songyuan Zhang, Chuchu Fan, Ian Abraham
+- Code: https://github.com/SuperVisualMimic/SuperVisualMimic
+- Project: https://supervisualmimic.github.io/
+- Dataset: https://github.com/SuperVisualMimic/SuperVisualMimic/blob/main/docs/DATA.md
+- Topics: humanoid / depth vision / parkour / terrain-aware world model
+- Summary: Trains a privileged motion tracker and a depth-based policy together using a terrain-aware differentiable world model. Both share a motor decoder and align their latent commands.
+- Notes: Date from the project PDF metadata. The paper reports transfer from MuJoCo Warp to MuJoCo, Genesis and Isaac Sim. The authors list physical G1 results as forthcoming.
 
 ### CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids
 - Link: https://arxiv.org/abs/2612.17317
@@ -439,6 +588,27 @@
 
 <details>
 <summary><strong>Humanoid Navigation and Loco-Manipulation</strong></summary>
+
+### Workhorse: Learning Robust Whole-Body Humanoid Loco-Manipulation from Human Data
+- Link: https://arxiv.org/abs/2610.09117
+- Source: arXiv
+- Date: 2026-10-06
+- Authors: Songbo Hu, Qiayuan Liao, Yufeng Chi, Kevin Zakka, Yakun Sophia Shao, Pieter Abbeel, Koushil Sreenath
+- Project: https://hybridrobotics.github.io/workhorse/
+- Topics: humanoid / loco-manipulation / sparse tracking
+- Summary: Trains a visual planner and a whole-body tracker separately using torso, wrist and foot poses from human demonstrations. The authors demonstrate box transport on G1 hardware.
+- Notes: Section IV-C.1 explains how inverse kinematics supplies style targets, episode starts and poses for image editing. [Reading notes](notes/workhorse.md).
+
+### Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation
+- Link: https://arxiv.org/abs/2611.00193
+- Source: arXiv
+- Date: 2026-10-30
+- Authors: Archon Robotics
+- Code: https://github.com/ArchonRobotics/anchor
+- Project: https://www.archon.tech/research/anchor1
+- Topics: humanoid / whole-body manipulation / sparse motion tracking / teleoperation
+- Summary: Uses calibrated sparse human motion targets to leave the robot freedom to coordinate its joints. The controller sends tracking errors directly to the action decoder, keeping error feedback separate from motion encoding.
+- Notes: Evaluates precision, sustained stability and reachability in simulation and on a physical Unitree G1. Sparse commands remove the need for online joint-space retargeting.
 
 ### Learning to Evolve: Multi-modal Interactive Fields for Robust Humanoid Navigation in Dynamic Environments
 - Link: https://arxiv.org/abs/2605.21935

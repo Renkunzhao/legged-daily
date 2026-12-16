@@ -247,6 +247,15 @@
 - Summary: 使用 Newton 和 Warp 将 SOMA BVH 动作重定向为人形机器人关节轨迹，稳定足部接触并导出机器人 CSV。
 - Notes: Apache-2.0。[批处理模式](https://github.com/NVIDIA/soma-retargeter/blob/main/documentation/batch-retargeting.md)可为同一目标机器人并行处理多条动作。MorphMimic 用它生成 X2 Ultra 和 T2 的参考轨迹。
 
+### Roto
+- Link: https://github.com/qiayuanl/roto
+- Category: retargeting / trajectory optimization
+- Robot Type: humanoid (Unitree G1, AgiBot A3 Ultra)
+- Simulator: MuJoCo
+- Deploy: data
+- Summary: 逐帧生成初值，再用序列二次规划（SQP）联合优化整段动作。跟踪表面点和法向量，并施加关节、肌腱、速度与地面约束。
+- Notes: Apache-2.0。[优化模型](https://github.com/qiayuanl/roto/blob/main/docs/formulation.md)耦合相邻时刻的位姿，未施加刚体动力学方程或力矩限制。支持 SOMA BVH 和 PARC 输入。
+
 ### GMR-GPU
 - Link: https://github.com/Vansh404/gmr-gpu
 - Category: retargeting
@@ -507,6 +516,36 @@
 - Paper: https://arxiv.org/abs/2610.28480
 - Summary: 官方实现，拟合可微动力学模型，并通过短时想象轨迹训练动作跟踪策略。支持导出 ONNX 策略。
 - Notes: Apache-2.0。训练使用 [mjlab_research](https://github.com/HybridRobotics/mjlab_research)。
+
+### DynaMimic
+- Link: https://github.com/AgibotTech/Dynamimic
+- Category: RL / whole-body control
+- Robot Type: humanoid (AgiBot A3, 29 DoF)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2611.32944
+- Summary: 在同一套 A3 仿真环境中训练、评测 DynaMimic 与 SuperMimic。支持整段动作跟踪评测，也能用相同的动作指令序列对比世界模型预测误差。
+- Notes: 代码采用 Apache-2.0。[A3 的 50 Hz 数据](datasets.md#dynamimic-a3)覆盖平地和复杂地形。Hard-18 与 LAFAN1 训练动作存在重叠。
+
+### SuperVisualMimic
+- Link: https://github.com/SuperVisualMimic/SuperVisualMimic
+- Category: RL / whole-body control
+- Robot Type: humanoid (Unitree G1)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Paper: https://supervisualmimic.github.io/SuperVisualMimic.pdf
+- Summary: 在 Parkour16 或 PHP5 上训练基于深度视觉的 G1 跑酷策略。提供蒸馏与 PPO 基线和[浏览器演示](https://supervisualmimic.github.io/#demo)。
+- Notes: 代码采用 Apache-2.0。[数据说明](https://github.com/SuperVisualMimic/SuperVisualMimic/blob/main/docs/DATA.md)列出动作划分与地形变体。训练包未附 SuperVisualMimic 预训练权重。
+
+### Anchor 1
+- Link: https://github.com/ArchonRobotics/anchor
+- Category: whole-body control / toolkit
+- Robot Type: humanoid (Unitree G1)
+- Simulator: MuJoCo
+- Deploy: both
+- Paper: https://arxiv.org/abs/2611.00193
+- Summary: 通过稀疏动作目标或动作 token 控制 G1 的部署工具。提供 MuJoCo 仿真、PICO 与 PN Link 遥操作以及示范采集功能。
+- Notes: Archon 的代码采用 Apache-2.0。[策略权重](https://huggingface.co/ArchonRobotics/anchor)及模型专用部署元数据采用 CC BY-NC 4.0。
 
 ### MorphMimic
 - Link: https://github.com/lzyang2000/morphmimic
