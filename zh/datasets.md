@@ -17,7 +17,7 @@
 - 获取方式： 需同意许可后下载
 - 许可： bones-seed-license；学术用途及年收入 100 万美元以下的公司免费
 - 摘要： 大规模人体动作库，其 G1 retarget 版本（由 NVIDIA 提供）是 SONIC 和 SuperMimic 的训练数据。
-- 备注： SuperMimic 过滤后保留 129,514 条（264.56 h）用于平地跟踪。
+- 备注： SuperMimic 过滤后保留 129,514 条（264.56 h）用于平地跟踪。[MorphMimic](notes/morphmimic.md) 离线生成各机型动作库。[CanonMimic](notes/canonmimic.md) 使用 120,700 条训练动作（246 h），训练时通过 GPU 在线求解 IK。
 
 ### unilab-motions
 - 链接： https://huggingface.co/datasets/unilabsim/unilab-motions

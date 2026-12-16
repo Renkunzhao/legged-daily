@@ -5,8 +5,9 @@
 - Authors: Lizhi Yang, Fengze Xie, Yuyang Wang, Lu Gan, Yisong Yue, Aaron D. Ames (Caltech and collaborators)
 - Status: technical report draft (PDF metadata: "Independent cross-embodiment extension of SuperMimic; technical report draft", 2026-10-25); no arXiv listing found as of 2026-12-15
 - Project: https://lzyang2000.github.io/morphmimic
+- Code: https://github.com/lzyang2000/morphmimic
 - Master-list entry: [papers.md](../papers.md)
-- Reading status: abstract, Section I (introduction) and Section II (related work) read; reference-motion and implementation details checked in Section III-C and the appendix. Section III onward in progress.
+- Reading status: Sections I–II read, Section III in progress. Checked data preparation, hardware experiments and release notes.
 
 ## One-paragraph summary
 
@@ -28,12 +29,16 @@ MorphMimic extends [SuperMimic](supermimic.md) from one robot to several humanoi
 - Evaluation uses the 128,786 clips common to all three libraries, so every clip has corresponding frames on all bodies (which the latent alignment relies on).
 - All three simulated bodies expose 29 policy joints; X2 and T2 have two extra head joints outside the policy. Compiled masses: 33.3 kg (G1), 43.5 kg (X2), 42.0 kg (T2).
 
+The [preparation scripts](https://github.com/lzyang2000/morphmimic/tree/main/tools/soma_retargeter) use G1 clip IDs to select matching human SOMA BVH files. Those human poses supply the IK targets for X2 and T2.
+
 ## Main results read so far
 
 - Four sharing configurations: per-robot specialists, shared world model, shared policy, and fully unified (world model + policy + critics).
 - Every shared configuration stays within 0.02 mean return of its specialist on all six robot–interface pairs; the largest gap is 0.018 (G1 five-point, unified).
 - Cost: the unified run takes 5 h 26 min and 16.3 GPU-hours on three H100 NVL GPUs; the three specialists use 13.9 GPU-hours in total. Both use 4096 environments per robot and 40,000 iterations.
 - Hardware: dance, walking and teleoperation on a physical G1 only.
+
+The [v0.1 release](https://github.com/lzyang2000/morphmimic/releases/tag/v0.1) contains one ONNX policy and per-robot configuration files. The [README](https://github.com/lzyang2000/morphmimic#pretrained-policy) identifies it as a 60,000-iteration run with the G1 weak-waist configuration (`g1_amber`). The paper’s hardware demonstration used the 40,000-iteration policy.
 
 ## Positioning (Section II)
 
@@ -55,3 +60,4 @@ MorphMimic extends [SuperMimic](supermimic.md) from one robot to several humanoi
 
 - [SuperMimic](supermimic.md): the single-robot method MorphMimic builds on.
 - [∇Mimic](nablamimic.md): exact simulator gradients instead of a world model.
+- [CanonMimic](canonmimic.md) evaluates zero-shot transfer with online retargeting.

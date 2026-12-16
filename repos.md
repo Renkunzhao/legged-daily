@@ -8,6 +8,16 @@
 <details>
 <summary><strong>Websites and Viewers</strong></summary>
 
+### CanonMimic
+- Link: https://canonmimic.github.io/
+- Category: viewer / whole-body control
+- Robot Type: humanoid
+- Simulator: general
+- Deploy: browser
+- Paper: https://arxiv.org/abs/2612.17317
+- Summary: Edit a humanoid’s proportions, mass and actuators in a browser and watch one motion tracker control the modified body.
+- Notes: Interactive simulation. As of 2026-12-16 the authors list training code and policy weights as forthcoming.
+
 ### motion_viewer
 - Link: https://renkunzhao.github.io/motion_viewer/
 - Category: viewer
@@ -91,7 +101,8 @@
 - Robot Type: general
 - Simulator: none
 - Deploy: sim
-- Summary: A modular toolkit for robot kinematic optimization.
+- Summary: JAX toolkit for differentiable forward kinematics, batched IK and trajectory optimization on CPU or GPU. Includes a humanoid motion retargeting example.
+- Notes: MIT. Group inputs by shape or pad them to limit JIT recompilation.
 
 ### PlaCo
 - Link: https://github.com/Rhoban/placo.git
@@ -107,7 +118,8 @@
 - Robot Type: general
 - Simulator: none
 - Deploy: sim
-- Summary: CUDA-accelerated robotics algorithms including FK, IK, and trajectory optimization.
+- Summary: CUDA library for batched inverse kinematics, collision checking and trajectory optimization.
+- Notes: Apache-2.0. Human motion retargeting requires a mapping from source joints to robot targets.
 
 ### pinocchio
 - Link: https://github.com/stack-of-tasks/pinocchio
@@ -138,6 +150,15 @@
 
 <details>
 <summary><strong>Simulators and Models</strong></summary>
+
+### Newton
+- Link: https://github.com/newton-physics/newton
+- Category: simulator / toolkit
+- Robot Type: general
+- Simulator: Newton / Warp
+- Deploy: sim
+- Summary: GPU physics engine built on NVIDIA Warp. Its IK solver batches target poses and supports multiple initial guesses per problem.
+- Notes: Apache-2.0. The [IK solver](https://github.com/newton-physics/newton/tree/main/newton/_src/sim/ik) underlies the retargeting workflows in SOMA Retargeter and HHTools.
 
 ### sofa
 - Link: https://github.com/sofa-framework/sofa
@@ -212,17 +233,37 @@
 - Link: https://github.com/YanjieZe/GMR
 - Category: retargeting
 - Robot Type: humanoid
-- Simulator: none
+- Simulator: MuJoCo
 - Deploy: sim
-- Summary: Real-time human motion retargeting to diverse humanoid robots.
+- Summary: Real-time CPU retargeting from human motion to multiple humanoid robot models using MuJoCo and Mink.
+- Notes: MIT. [GMR-GPU](#gmr-gpu) is an independent PyTorch implementation.
 
 ### SOMA Retargeter
-- Link: https://github.com/NVIDIA/soma-retargeter.git
+- Link: https://github.com/NVIDIA/soma-retargeter
 - Category: retargeting
 - Robot Type: humanoid
 - Simulator: Newton / Warp
-- Deploy: sim
-- Summary: BVH-to-humanoid robot motion retargeting library.
+- Deploy: data
+- Summary: Uses Newton and Warp to retarget SOMA BVH clips to humanoid joint trajectories, stabilize foot contacts and export robot CSV files.
+- Notes: Apache-2.0. [Batch mode](https://github.com/NVIDIA/soma-retargeter/blob/main/documentation/batch-retargeting.md) processes multiple motions for one target robot. MorphMimic uses it for X2 Ultra and T2.
+
+### GMR-GPU
+- Link: https://github.com/Vansh404/gmr-gpu
+- Category: retargeting
+- Robot Type: humanoid (Unitree G1)
+- Simulator: MuJoCo
+- Deploy: data
+- Summary: Independent PyTorch backend for GMR. Batches frames across clips and solves each pose with projected Levenberg–Marquardt on the GPU.
+- Notes: MIT. The author tested CMU motions on G1. Check temporal continuity when solving frames independently. SMPL-X assets require separate registration.
+
+### HHTools
+- Link: https://github.com/Roboparty/human-humanoid-tools
+- Category: retargeting / toolkit
+- Robot Type: humanoid
+- Simulator: Newton / Warp
+- Deploy: data
+- Summary: Supports human-to-robot and robot-to-robot motion transfer with a calibration UI and batch scripts. The Newton backend solves multiple clips in parallel on CUDA.
+- Notes: Apache-2.0. The [CLI](https://github.com/Roboparty/human-humanoid-tools/blob/main/docs/cli.md) defaults to CPU FRAX when installed. Select `--backend newton` for GPU IK on flat terrain.
 
 ### Kimodo
 - Link: https://research.nvidia.com/labs/sil/projects/kimodo/
@@ -244,6 +285,15 @@
 
 <details>
 <summary><strong>Reinforcement Learning</strong></summary>
+
+### ProtoMotions
+- Link: https://github.com/NVlabs/ProtoMotions
+- Category: RL / retargeting
+- Robot Type: humanoid (Unitree G1, H1-2)
+- Simulator: Isaac Lab / MuJoCo
+- Deploy: sim
+- Summary: Framework for physics-based motion imitation and character control. Includes PyRoki scripts that convert motion keypoints into humanoid reference trajectories.
+- Notes: Apache-2.0. See the [G1 and H1-2 retargeting scripts](https://github.com/NVlabs/ProtoMotions/tree/main/pyroki) for robot-specific objectives.
 
 ### mjlab
 - Link: https://github.com/mujocolab/mjlab.git
@@ -447,6 +497,26 @@
 
 <details>
 <summary><strong>Humanoid Whole-Body Control</strong></summary>
+
+### SuperMimic
+- Link: https://github.com/HybridRobotics/supermimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1)
+- Simulator: MuJoCo / mjlab
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2610.28480
+- Summary: Official implementation for fitting differentiable dynamics and training a motion tracker through short imagined rollouts. Includes policy export to ONNX.
+- Notes: Apache-2.0. Training uses [mjlab_research](https://github.com/HybridRobotics/mjlab_research).
+
+### MorphMimic
+- Link: https://github.com/lzyang2000/morphmimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1, AgiBot X2 Ultra, Booster T2)
+- Simulator: MuJoCo
+- Deploy: both
+- Paper: https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf
+- Summary: Trains a shared world model and tracking policy across three humanoids. Includes offline motion preparation, ONNX export, simulation and G1 deployment.
+- Notes: Apache-2.0. [v0.1](https://github.com/lzyang2000/morphmimic/releases/tag/v0.1) provides one ONNX policy and robot-specific settings. The paper reports hardware tests on G1 only.
 
 ### GR00T-WholeBodyControl
 - Link: https://github.com/NVlabs/GR00T-WholeBodyControl
@@ -1030,7 +1100,7 @@
 - Simulator: Isaac Lab / MuJoCo-Warp
 - Deploy: sim
 - Summary: Unofficial from-paper reproduction of SuperMimic on Isaac Lab 3 kit-less with the Newton MuJoCo-Warp solver: a learned differentiable world model plus short-horizon BPTT policy training for Unitree G1 tracking of 40 LAFAN1 clips.
-- Notes: Created 2026-10-21 by Chong Zhang (ETH Zurich, per README); MIT. README reports evaluation return 0.829 with 0/40 failed clips after 1.47 h on one RTX PRO 6000, against the paper's 0.82 in 1.2 h on an H100. The author states it was "speed-vibecoded in 1 hour" with an AI assistant and is unreviewed, and that no official SuperMimic code is released. Related independent reproductions found via GitHub API: [Motphys/Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic) (UniLab 1.5.0 with mjwarp / MuJoCo / Motrix backends, README reports 0.827 and 0/40 failures at 12k iterations; Apache-2.0) and [CuboiLeo/SuperMimic-Reproduced](https://github.com/CuboiLeo/SuperMimic-Reproduced) (mjlab, includes a BONES-SEED 129.9k-clip pipeline and multi-GPU training; README notes its best LAFAN1 numbers use extra anchor-relative observations not in the paper; MIT). All README numbers are self-reported and not independently verified.
+- Notes: Created 2026-10-21 by Chong Zhang (ETH Zurich, per README); MIT. README reports evaluation return 0.829 with 0/40 failed clips after 1.47 h on one RTX PRO 6000, against the paper's 0.82 in 1.2 h on an H100. The author states it was "speed-vibecoded in 1 hour" with an AI assistant and is unreviewed. The [official implementation](#supermimic) is now available. Related independent reproductions found via GitHub API: [Motphys/Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic) (UniLab 1.5.0 with mjwarp / MuJoCo / Motrix backends, README reports 0.827 and 0/40 failures at 12k iterations; Apache-2.0) and [CuboiLeo/SuperMimic-Reproduced](https://github.com/CuboiLeo/SuperMimic-Reproduced) (mjlab, includes a BONES-SEED 129.9k-clip pipeline and multi-GPU training; README notes its best LAFAN1 numbers use extra anchor-relative observations not in the paper; MIT). All README numbers are self-reported and not independently verified.
 
 ### jsw7460/SimForge
 - Link: https://github.com/jsw7460/SimForge

@@ -5,8 +5,9 @@
 - 作者：Lizhi Yang、Fengze Xie、Yuyang Wang、Lu Gan、Yisong Yue、Aaron D. Ames（Caltech 等）
 - 状态：技术报告草稿（PDF 元数据写明“对 SuperMimic 的独立跨形态扩展；技术报告草稿”，2026-10-25）；截至 2026-12-15 未找到 arXiv 版本
 - 项目主页：https://lzyang2000.github.io/morphmimic
+- 代码：https://github.com/lzyang2000/morphmimic
 - 总表条目：[papers.md](../papers.md)
-- 阅读进度：摘要、第 I 节（引言）、第 II 节（相关工作）已读；参考动作和实现细节查阅了第 III-C 节和附录。第 III 节之后在读。
+- 阅读进度：已读完第 I–II 节，第 III 节在读。已核对数据处理、真机实验和版本说明。
 
 ## 一段话概括
 
@@ -28,12 +29,16 @@ MorphMimic 把 [SuperMimic](supermimic.md) 从一台机器人扩展到多台人�
 - 评测使用三个动作库共有的 128,786 段，保证每段在三具身体上都有对应帧，这是隐命令对齐的前提。
 - 三台仿真机器人都对策略暴露 29 个关节；X2 和 T2 各多两个头部关节，不交给策略控制。编译后的模型质量：G1 33.3 kg，X2 43.5 kg，T2 42.0 kg。
 
+[预处理脚本](https://github.com/lzyang2000/morphmimic/tree/main/tools/soma_retargeter)根据 G1 动作编号选取对应的人体 SOMA BVH 文件。X2 和 T2 的 IK 目标来自这些人体姿态。
+
 ## 目前读到的主要结果
 
 - 四种共享配置：每台机器人各自专用、只共享世界模型、只共享策略、完全统一（世界模型、策略和 Critic 都共享）。
 - 在全部 6 种“机器人 × 接口”组合上，每种共享配置与对应专用模型的平均回报差距都在 0.02 以内；最大差距是 0.018（G1 五点接口，完全统一配置）。
 - 代价：完全统一的训练在 3 张 H100 NVL 上用时 5 小时 26 分，共 16.3 GPU 时；三个专用模型合计 13.9 GPU 时。两者都是每台机器人 4,096 个环境、40,000 次迭代。
 - 真机：只在真实 G1 上做了跳舞、行走和遥操作。
+
+[v0.1 发布包](https://github.com/lzyang2000/morphmimic/releases/tag/v0.1)包含一个 ONNX 策略和各机型配置。[README](https://github.com/lzyang2000/morphmimic#pretrained-policy) 说明该策略使用 G1 弱腰电机配置（`g1_amber`），训练了 60,000 次迭代。论文真机演示使用的是训练 40,000 次迭代的策略。
 
 ## 研究定位（第 II 节）
 
@@ -55,3 +60,4 @@ MorphMimic 把 [SuperMimic](supermimic.md) 从一台机器人扩展到多台人�
 
 - [SuperMimic](supermimic.md)：MorphMimic 所基于的单机器人方法。
 - [∇Mimic](nablamimic.md)：用仿真器的精确梯度取代世界模型。
+- [CanonMimic](canonmimic.md) 结合在线重定向评测零样本迁移。

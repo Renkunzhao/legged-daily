@@ -185,6 +185,17 @@
 <details>
 <summary><strong>Humanoid Locomotion</strong></summary>
 
+### CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids
+- Link: https://arxiv.org/abs/2612.17317
+- Source: arXiv
+- Date: 2026-12-10
+- Authors: Gaoxiang Zhao, Geng Chen, Lingjie Liu
+- Project: https://canonmimic.github.io/
+- Dataset: https://huggingface.co/datasets/bones-studio/seed
+- Topics: humanoid / cross-embodiment / motion tracking / online retargeting
+- Summary: Standardizes action scales, observation frames, joint zeros and body descriptors across humanoids. A shared tracker trains on 15 templates and 285 generated bodies with online GPU inverse kinematics (IK).
+- Notes: Table II reports 94.4% mean success across 16 unseen robots in simulation after 3,000 updates. The eight test robots alone average 92.3%. [Reading notes](notes/canonmimic.md).
+
 ### Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking
 - Link: https://arxiv.org/abs/2604.17335
 - Source: IEEE Robotics and Automation Letters (RA-L), 2026, 11(9), 10194–10201
@@ -949,9 +960,11 @@
 - Source: arXiv
 - Date: 2026-10-20
 - Authors: Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, Koushil Sreenath
+- Code: https://github.com/HybridRobotics/supermimic
+- Project: https://supermimic.github.io/
 - Topics: humanoid / differentiable world model / model-based learning / motion tracking / sim-to-real
 - Summary: Fits one differentiable world model from rigid-body simulator transitions and trains a general motion-tracking policy through analytic gradients over short imagined rollouts; transfers to a physical Unitree G1.
-- Notes: Accepted at CoRL 2026 (Oral), as stated on arXiv; proceedings publication was not verified. The paper reports surpassing its SONIC baseline return in 3 hours on one GPU, with 25 failures among 129,514 benchmark motions; these are paper-reported benchmark results. Project: https://supermimic.github.io/. Already included in the 2026-10-22 draft; retained here as a user-requested supplementary reference. Reading notes: [notes/supermimic.md](notes/supermimic.md).
+- Notes: Accepted at CoRL 2026 (Oral), as stated on arXiv; proceedings publication was not verified. The paper reports surpassing its SONIC baseline return in 3 hours on one GPU, with 25 failures among 129,514 benchmark motions; these are paper-reported benchmark results. Already included in the 2026-10-22 draft; retained here as a user-requested supplementary reference. Reading notes: [notes/supermimic.md](notes/supermimic.md).
 
 ### FIBER: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
 - Link: https://arxiv.org/abs/2610.24675
@@ -990,11 +1003,13 @@
 - Notes: Separate work from the 2025 Science Robotics AME paper. Author publication list labels T-RO 2026, while an older ETH record still calls it a working paper. Initial arXiv submission: 2026-01-13.
 
 ### MorphMimic: Morphology-Conditioned World Model and Policy Sharing Across Humanoids
-- Link: https://lzyang2000.github.io/morphmimic
+- Link: https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf
 - Source: technical report (draft)
 - Date: 2026-10-25
 - Authors: Lizhi Yang, Fengze Xie, Yuyang Wang, Lu Gan, Yisong Yue, Aaron D. Ames
+- Code: https://github.com/lzyang2000/morphmimic
 - Project: https://lzyang2000.github.io/morphmimic
+- Dataset: https://huggingface.co/datasets/bones-studio/seed
 - Topics: humanoid / cross-embodiment / differentiable world model / motion tracking / teleoperation
 - Summary: Extends SuperMimic to several humanoids (Unitree G1, AgiBot X2 Ultra, Booster T2) with one world model and one tracking policy conditioned on a physical descriptor of actuation, geometry and mass, a canonical joint layout, cross-robot latent-command alignment, and a five-point teleoperation interface.
 - Notes: Date is the PDF's creation date; no arXiv listing was found as of 2026-12-15. Reports that every shared configuration stays within 0.02 mean return of single-robot specialists on 128,786 common BONES-SEED clips, at 16.3 GPU-hours for the unified run versus 13.9 for three specialists; hardware results on G1 only. Reading notes: [notes/morphmimic.md](notes/morphmimic.md). Added by user request as a supplementary reference.

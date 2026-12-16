@@ -185,6 +185,17 @@
 <details>
 <summary><strong>人形机器人运动</strong></summary>
 
+### CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids
+- Link: https://arxiv.org/abs/2612.17317
+- Source: arXiv
+- Date: 2026-12-10
+- Authors: Gaoxiang Zhao, Geng Chen, Lingjie Liu
+- Project: https://canonmimic.github.io/
+- Dataset: https://huggingface.co/datasets/bones-studio/seed
+- Topics: 人形机器人 / 跨形态 / 动作跟踪 / 在线重定向
+- Summary: 统一不同人形机器人的动作尺度、观测坐标系、关节零位和本体描述。训练时通过 GPU 在线逆运动学（IK）为 15 个模板本体和 285 个生成本体提供参考动作。
+- Notes: 表 II 报告训练 3,000 次更新后，16 个未参与训练的仿真机器人平均成功率为 94.4%。其中 8 个测试机器人的平均成功率为 92.3%。[阅读笔记](notes/canonmimic.md)。
+
 ### Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking
 - Link: https://arxiv.org/abs/2604.17335
 - Source: IEEE Robotics and Automation Letters (RA-L), 2026, 11(9), 10194–10201
@@ -948,9 +959,11 @@
 - 来源： arXiv
 - 日期： 2026-10-20
 - 作者： Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, Koushil Sreenath
+- 代码： https://github.com/HybridRobotics/supermimic
+- 项目： https://supermimic.github.io/
 - 主题： 人形机器人 / 可微世界模型 / 基于模型的学习 / 动作跟踪 / 仿真到真机
 - 摘要： 利用刚体仿真器的状态转移训练统一可微世界模型，再通过短时想象轨迹的解析梯度训练通用动作跟踪策略，并迁移到真实 Unitree G1。
-- 备注： arXiv 明确注明已被 CoRL 2026 接收为 Oral；尚未核实正式论文集出版。论文报告单 GPU 训练 3 小时超过 SONIC 基线回报，在 129,514 段测试动作中失败 25 段；这些数字为论文报告的特定基准结果。项目：https://supermimic.github.io/。已出现在 2026-10-22 草稿中，本次按用户要求补充保留。阅读笔记：[notes/supermimic.md](notes/supermimic.md)。
+- 备注： arXiv 明确注明已被 CoRL 2026 接收为 Oral；尚未核实正式论文集出版。论文报告单 GPU 训练 3 小时超过 SONIC 基线回报，在 129,514 段测试动作中失败 25 段；这些数字为论文报告的特定基准结果。已出现在 2026-10-22 草稿中，本次按用户要求补充保留。阅读笔记：[notes/supermimic.md](notes/supermimic.md)。
 
 ### FIBER: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
 - 链接： https://arxiv.org/abs/2610.24675
@@ -989,11 +1002,13 @@
 - 备注：与 Science Robotics 2025 的 AME 是不同论文；作者个人论文列表标注 T-RO 2026，ETH 早期条目仍为 working paper。原始 arXiv 日期为 2026-01-13。
 
 ### MorphMimic: Morphology-Conditioned World Model and Policy Sharing Across Humanoids
-- 链接：https://lzyang2000.github.io/morphmimic
+- 链接：https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf
 - 来源：技术报告（草稿）
 - 日期：2026-10-25
 - 作者：Lizhi Yang, Fengze Xie, Yuyang Wang, Lu Gan, Yisong Yue, Aaron D. Ames
+- 代码：https://github.com/lzyang2000/morphmimic
 - 项目：https://lzyang2000.github.io/morphmimic
+- 数据集：https://huggingface.co/datasets/bones-studio/seed
 - 主题：人形机器人 / 跨形态 / 可微世界模型 / 动作跟踪 / 遥操作
 - 摘要：把 SuperMimic 扩展到多台人形机器人（Unitree G1、AgiBot X2 Ultra、Booster T2）：一个世界模型和一个跟踪策略，以描述驱动、几何和质量的物理描述向量为条件，配合规范化关节布局、跨机器人隐命令对齐和五点遥操作接口。
 - 备注：日期取自 PDF 生成日期；截至 2026-12-15 未找到 arXiv 版本。论文报告在 128,786 段共有的 BONES-SEED 片段上，每种共享配置与单机专用模型的平均回报差距都在 0.02 以内；完全统一训练用 16.3 GPU 时，三个专用模型合计 13.9 GPU 时；真机只在 G1 上验证。阅读笔记：[notes/morphmimic.md](notes/morphmimic.md)。按用户要求作为补充参考加入。

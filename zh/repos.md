@@ -8,6 +8,16 @@
 <details>
 <summary><strong>网站与查看器</strong></summary>
 
+### CanonMimic
+- Link: https://canonmimic.github.io/
+- Category: viewer / whole-body control
+- Robot Type: humanoid
+- Simulator: general
+- Deploy: browser
+- Paper: https://arxiv.org/abs/2612.17317
+- Summary: 在浏览器中改变人形机器人的肢体比例、质量和驱动参数，观察同一个跟踪策略如何控制修改后的本体。
+- Notes: 交互式仿真演示。截至 2026-12-16，作者仍将训练代码和策略权重标为待发布。
+
 ### motion_viewer
 - Link: https://renkunzhao.github.io/motion_viewer/
 - Category: viewer
@@ -91,7 +101,8 @@
 - Robot Type: general
 - Simulator: none
 - Deploy: sim
-- Summary: 模块化机器人运动学优化工具包。
+- Summary: 基于 JAX 的运动学优化工具包，支持 CPU 或 GPU 上的可微正运动学、批量 IK 和轨迹优化，提供人形动作重定向示例。
+- Notes: MIT。按形状分组或补齐输入可减少 JIT 重编译。
 
 ### PlaCo
 - Link: https://github.com/Rhoban/placo.git
@@ -107,7 +118,8 @@
 - Robot Type: general
 - Simulator: none
 - Deploy: sim
-- Summary: CUDA 加速的机器人算法库，包括 FK、IK 和轨迹优化。
+- Summary: 支持批量逆运动学、碰撞检测和轨迹优化的 CUDA 库。
+- Notes: Apache-2.0。用于人体动作重定向时，需要另外定义人体关节与机器人目标之间的映射。
 
 ### pinocchio
 - Link: https://github.com/stack-of-tasks/pinocchio
@@ -138,6 +150,15 @@
 
 <details>
 <summary><strong>仿真器与模型</strong></summary>
+
+### Newton
+- Link: https://github.com/newton-physics/newton
+- Category: simulator / toolkit
+- Robot Type: general
+- Simulator: Newton / Warp
+- Deploy: sim
+- Summary: 基于 NVIDIA Warp 的 GPU 物理引擎。IK 求解器可批量处理目标位姿，并为每个问题尝试多个初始解。
+- Notes: Apache-2.0。[IK 求解器](https://github.com/newton-physics/newton/tree/main/newton/_src/sim/ik)用于 SOMA Retargeter 和 HHTools 的重定向流程。
 
 ### sofa
 - Link: https://github.com/sofa-framework/sofa
@@ -212,17 +233,37 @@
 - Link: https://github.com/YanjieZe/GMR
 - Category: retargeting
 - Robot Type: humanoid
-- Simulator: none
+- Simulator: MuJoCo
 - Deploy: sim
-- Summary: 面向多种人形机器人的实时人体动作重定向。
+- Summary: 使用 MuJoCo 和 Mink 在 CPU 上实时将人体动作重定向到多种人形机器人。
+- Notes: MIT。[GMR-GPU](#gmr-gpu) 是独立的 PyTorch 实现。
 
 ### SOMA Retargeter
-- Link: https://github.com/NVIDIA/soma-retargeter.git
+- Link: https://github.com/NVIDIA/soma-retargeter
 - Category: retargeting
 - Robot Type: humanoid
 - Simulator: Newton / Warp
-- Deploy: sim
-- Summary: BVH 到人形机器人动作重定向库。
+- Deploy: data
+- Summary: 使用 Newton 和 Warp 将 SOMA BVH 动作重定向为人形机器人关节轨迹，稳定足部接触并导出机器人 CSV。
+- Notes: Apache-2.0。[批处理模式](https://github.com/NVIDIA/soma-retargeter/blob/main/documentation/batch-retargeting.md)可为同一目标机器人并行处理多条动作。MorphMimic 用它生成 X2 Ultra 和 T2 的参考轨迹。
+
+### GMR-GPU
+- Link: https://github.com/Vansh404/gmr-gpu
+- Category: retargeting
+- Robot Type: humanoid (Unitree G1)
+- Simulator: MuJoCo
+- Deploy: data
+- Summary: 独立开发的 GMR PyTorch 后端。将多条动作的帧合并成批，在 GPU 上用带投影的 Levenberg–Marquardt 算法独立求解每帧位姿。
+- Notes: MIT。作者只报告了 CMU 动作在 G1 上的测试。逐帧独立求解时需检查时间连续性。SMPL-X 模型需另行注册获取。
+
+### HHTools
+- Link: https://github.com/Roboparty/human-humanoid-tools
+- Category: retargeting / toolkit
+- Robot Type: humanoid
+- Simulator: Newton / Warp
+- Deploy: data
+- Summary: 提供人体到机器人、机器人到机器人的动作重定向、可视化标定与批处理脚本。Newton 后端可在 CUDA 上并行求解多条动作。
+- Notes: Apache-2.0。[命令行工具](https://github.com/Roboparty/human-humanoid-tools/blob/main/docs/cli.md)在装有 FRAX 时默认使用 CPU 求解。平地动作可用 `--backend newton` 启用 GPU IK。
 
 ### Kimodo
 - Link: https://research.nvidia.com/labs/sil/projects/kimodo/
@@ -244,6 +285,15 @@
 
 <details>
 <summary><strong>强化学习</strong></summary>
+
+### ProtoMotions
+- Link: https://github.com/NVlabs/ProtoMotions
+- Category: RL / retargeting
+- Robot Type: humanoid (Unitree G1, H1-2)
+- Simulator: Isaac Lab / MuJoCo
+- Deploy: sim
+- Summary: 面向物理仿真中动作模仿和角色控制的框架。提供 PyRoki 脚本，将动作关键点转换为人形机器人的参考轨迹。
+- Notes: Apache-2.0。各机型的优化目标见 [G1 和 H1-2 重定向脚本](https://github.com/NVlabs/ProtoMotions/tree/main/pyroki)。
 
 ### mjlab
 - Link: https://github.com/mujocolab/mjlab.git
@@ -447,6 +497,26 @@
 
 <details>
 <summary><strong>人形全身控制</strong></summary>
+
+### SuperMimic
+- Link: https://github.com/HybridRobotics/supermimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1)
+- Simulator: MuJoCo / mjlab
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2610.28480
+- Summary: 官方实现，拟合可微动力学模型，并通过短时想象轨迹训练动作跟踪策略。支持导出 ONNX 策略。
+- Notes: Apache-2.0。训练使用 [mjlab_research](https://github.com/HybridRobotics/mjlab_research)。
+
+### MorphMimic
+- Link: https://github.com/lzyang2000/morphmimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1, AgiBot X2 Ultra, Booster T2)
+- Simulator: MuJoCo
+- Deploy: both
+- Paper: https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf
+- Summary: 在三种人形机器人上训练共享世界模型和动作跟踪策略。提供离线动作处理、ONNX 导出、仿真与 G1 真机部署代码。
+- Notes: Apache-2.0。[v0.1](https://github.com/lzyang2000/morphmimic/releases/tag/v0.1) 提供一个共享 ONNX 策略及各机型配置。论文仅在 G1 上报告真机实验。
 
 ### GR00T-WholeBodyControl
 - Link: https://github.com/NVlabs/GR00T-WholeBodyControl
@@ -1030,7 +1100,7 @@
 - 仿真器： Isaac Lab / MuJoCo-Warp
 - 部署： sim
 - 摘要： 依据论文从零实现的 SuperMimic 非官方复现，基于 Isaac Lab 3 kit-less 与 Newton MuJoCo-Warp 求解器：学习可微世界模型，再用短视野 BPTT 训练策略，让 Unitree G1 跟踪 40 条 LAFAN1 动作。
-- 备注： 2026-10-21 创建，README 署名 Chong Zhang（ETH Zurich）；MIT 许可。README 报告在单张 RTX PRO 6000 上训练 1.47 小时后评测回报 0.829、40 条 clip 0 失败，对照论文中 H100 上 1.2 小时达到 0.82。作者明确说明该仓库是借助 AI 编程助手“1 小时速写”的未审查代码，并说明 SuperMimic 官方代码尚未发布。通过 GitHub API 找到的其他独立复现：[Motphys/Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic)（基于 UniLab 1.5.0，支持 mjwarp / MuJoCo / Motrix 后端，README 报告 12k 迭代时回报 0.827、40 条 0 失败；Apache-2.0）和 [CuboiLeo/SuperMimic-Reproduced](https://github.com/CuboiLeo/SuperMimic-Reproduced)（基于 mjlab，包含 BONES-SEED 12.99 万条 clip 的数据管线和多卡训练；README 说明其最佳 LAFAN1 结果额外加入了论文中没有的锚点相对观测；MIT）。以上数字均为 README 自报，未独立验证。
+- 备注： 2026-10-21 创建，README 署名 Chong Zhang（ETH Zurich）；MIT 许可。README 报告在单张 RTX PRO 6000 上训练 1.47 小时后评测回报 0.829、40 条 clip 0 失败，对照论文中 H100 上 1.2 小时达到 0.82。作者明确说明该仓库是借助 AI 编程助手“1 小时速写”的未审查代码。[官方实现](#supermimic)现已公开。通过 GitHub API 找到的其他独立复现：[Motphys/Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic)（基于 UniLab 1.5.0，支持 mjwarp / MuJoCo / Motrix 后端，README 报告 12k 迭代时回报 0.827、40 条 0 失败；Apache-2.0）和 [CuboiLeo/SuperMimic-Reproduced](https://github.com/CuboiLeo/SuperMimic-Reproduced)（基于 mjlab，包含 BONES-SEED 12.99 万条 clip 的数据管线和多卡训练；README 说明其最佳 LAFAN1 结果额外加入了论文中没有的锚点相对观测；MIT）。以上数字均为 README 自报，未独立验证。
 
 ### jsw7460/SimForge
 - Link: https://github.com/jsw7460/SimForge

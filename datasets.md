@@ -17,7 +17,7 @@
 - Access: gated (license agreement)
 - License: bones-seed-license; free for academic use and for companies under USD 1M revenue
 - Summary: Large human-motion library whose G1 retargets (provided by NVIDIA) are the training data of SONIC and SuperMimic.
-- Notes: SuperMimic filters it to 129,514 clips (264.56 h) for flat-ground tracking.
+- Notes: SuperMimic filters it to 129,514 clips (264.56 h) for flat-ground tracking. [MorphMimic](notes/morphmimic.md) prepares separate libraries offline. [CanonMimic](notes/canonmimic.md) uses 120,700 training clips (246 h) with online GPU IK.
 
 ### unilab-motions
 - Link: https://huggingface.co/datasets/unilabsim/unilab-motions
