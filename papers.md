@@ -310,6 +310,15 @@
 - Summary: Refines kinematic trajectories by sampling candidate controls in simulation and progressively advancing the optimization horizon for long humanoid–object interactions.
 - Notes: The authors evaluate hundreds of demonstrations and vary object mass, size and geometry under a common tracking objective.
 
+### StableMimic: Smooth Human-Like Recovery for Humanoid Motion Tracking - Learning Beyond the Tracking Distribution for Structured Post-Fall Behavior
+- Link: https://arxiv.org/abs/2608.02385
+- Source: arXiv
+- Date: 2026-08-03
+- Authors: Weihao Wu, Ming Huang, Ruofei Liu, Jinglei Nie, Shuxiang Guo, Chunying Li
+- Topics: humanoid / motion tracking / fall recovery / mixture of experts
+- Summary: A gate uses proprioceptive history to blend tracking and recovery experts. During training, hidden get-up references shape recovery while the original command keeps advancing.
+- Notes: The authors report 100/100 recoveries in matched MuJoCo push trials. The G1 hardware demonstrations are qualitative. [Reading notes](notes/stablemimic.md).
+
 ### DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking
 - Link: https://arxiv.org/abs/2611.32944
 - Source: arXiv

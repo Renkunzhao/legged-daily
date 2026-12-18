@@ -527,6 +527,45 @@
 - Summary: 在同一套 A3 仿真环境中训练、评测 DynaMimic 与 SuperMimic。支持整段动作跟踪评测，也能用相同的动作指令序列对比世界模型预测误差。
 - Notes: 代码采用 Apache-2.0。[A3 的 50 Hz 数据](datasets.md#dynamimic-a3)覆盖平地和复杂地形。Hard-18 与 LAFAN1 训练动作存在重叠。
 
+### SuperReMimic
+- Link: https://github.com/yhx1203/SuperReMimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1, AgiBot A3 Ultra)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Summary: 基于 PartyMimic 的独立项目，通过可微世界模型训练跟踪策略。门控同时读取本体感觉、关节跟踪误差和倾斜误差。训练时按跌倒状态匹配起身片段。
+- Notes: 代码采用 MIT 许可，附 G1 第 28,000 轮和 A3 第 20,000 轮权重。见[交互演示](https://yhx1203.github.io/SuperReMimic/)和[门控输入](https://github.com/yhx1203/SuperReMimic/blob/main/src/superremimic/policy/gate.py)。40 段 LAFAN1 原始动作受 CC BY-NC-ND 4.0 约束。
+
+### lessonllab/stablemimic
+- Link: https://github.com/lessonllab/stablemimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1)
+- Simulator: mjlab / MuJoCo
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2608.02385
+- Summary: 第三方 StableMimic 复现，提供双专家 PPO 训练、单 MLP 消融，并分别评测站起和重新跟上舞蹈。
+- Notes: [完整发布包](https://github.com/lessonllab/stablemimic/releases/tag/snapshot-20261126-r2)含第 30,000 轮权重、ONNX 策略、动作数据与评测记录。仓库未注明代码许可。上游 LAFAN1 采用 CC BY-NC-ND 4.0。
+
+### toonasinensis/stablemimic-supermimic
+- Link: https://github.com/toonasinensis/stablemimic-supermimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1, Roban)
+- Simulator: mjlab / MuJoCo
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2608.02385
+- Summary: 第三方改编，将 StableMimic 的恢复训练接入 SuperMimic 世界模型。G1 配置使用十帧本体感觉历史，在 1.5 秒内从恢复奖励过渡到跟踪奖励。
+- Notes: 代码采用 Apache-2.0 许可。需自行准备 40 段 LAFAN 跟踪动作和 200 段 CCRP 起身动作。附 Roban CPU 回放脚本。
+
+### 1231Lisette/stablemimic_replicate
+- Link: https://github.com/1231Lisette/stablemimic_replicate
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1)
+- Simulator: Isaac Lab
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2608.02385
+- Summary: 第三方 StableMimic 实现，分开维护舞蹈与起身动作库，提供双专家 PPO、100 次推倒评测方案与 ONNX 导出。
+- Notes: README 说明复现仍在进行，未附收敛权重。仓库未注明代码许可。
+
 ### SuperVisualMimic
 - Link: https://github.com/SuperVisualMimic/SuperVisualMimic
 - Category: RL / whole-body control

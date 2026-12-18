@@ -527,6 +527,45 @@
 - Summary: Trains and evaluates DynaMimic and SuperMimic on the same A3 simulation stack. Includes full-clip tracking and world-model prediction tests with shared action sequences.
 - Notes: Apache-2.0 code. The [50 Hz A3 data](datasets.md#dynamimic-a3) cover flat ground and terrain. Hard-18 overlaps the LAFAN1 training motions.
 
+### SuperReMimic
+- Link: https://github.com/yhx1203/SuperReMimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1, AgiBot A3 Ultra)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Summary: Independent PartyMimic-based project that trains a tracker with a differentiable world model. Its gate combines proprioception with joint and tilt tracking errors. Training matches fallen states to compatible get-up clips.
+- Notes: MIT code. Includes G1 and A3 checkpoints at iterations 28,000 and 20,000. See the [interactive demo](https://yhx1203.github.io/SuperReMimic/) and [gate inputs](https://github.com/yhx1203/SuperReMimic/blob/main/src/superremimic/policy/gate.py). The 40 LAFAN1 recordings are subject to CC BY-NC-ND 4.0.
+
+### lessonllab/stablemimic
+- Link: https://github.com/lessonllab/stablemimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1)
+- Simulator: mjlab / MuJoCo
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2608.02385
+- Summary: Third-party StableMimic reproduction with dual-expert PPO training, a single-MLP ablation and separate checks for standing up and resuming the dance.
+- Notes: The [release archive](https://github.com/lessonllab/stablemimic/releases/tag/snapshot-20261126-r2) includes a 30,000-iteration checkpoint, ONNX policy, motions and evaluation logs. No code license stated. Upstream LAFAN1 uses CC BY-NC-ND 4.0.
+
+### toonasinensis/stablemimic-supermimic
+- Link: https://github.com/toonasinensis/stablemimic-supermimic
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1, Roban)
+- Simulator: mjlab / MuJoCo
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2608.02385
+- Summary: Third-party adaptation of StableMimic recovery training to SuperMimic’s world model. The G1 recipe uses ten frames of proprioception and blends recovery and tracking rewards over 1.5 seconds.
+- Notes: Apache-2.0. Prepare 40 LAFAN tracking clips and 200 CCRP get-up clips separately. Includes a Roban CPU playback script.
+
+### 1231Lisette/stablemimic_replicate
+- Link: https://github.com/1231Lisette/stablemimic_replicate
+- Category: whole-body control / RL
+- Robot Type: humanoid (Unitree G1)
+- Simulator: Isaac Lab
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2608.02385
+- Summary: Third-party StableMimic implementation with separate dance and get-up libraries, dual-expert PPO, a 100-push evaluation schedule and ONNX export.
+- Notes: The README documents a reproduction in progress. No converged weights are bundled and no code license is stated.
+
 ### SuperVisualMimic
 - Link: https://github.com/SuperVisualMimic/SuperVisualMimic
 - Category: RL / whole-body control

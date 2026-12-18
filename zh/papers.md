@@ -310,6 +310,15 @@
 - Summary: 在仿真中采样候选控制序列，逐步推进优化时域，修正长时人形机器人与物体交互中的运动学参考轨迹。
 - Notes: 作者评测了数百条示范，并在相同跟踪目标下改变物体质量、尺寸与几何形状。
 
+### StableMimic: Smooth Human-Like Recovery for Humanoid Motion Tracking - Learning Beyond the Tracking Distribution for Structured Post-Fall Behavior
+- Link: https://arxiv.org/abs/2608.02385
+- Source: arXiv
+- Date: 2026-08-03
+- Authors: Weihao Wu, Ming Huang, Ruofei Liu, Jinglei Nie, Shuxiang Guo, Chunying Li
+- Topics: 人形机器人 / 动作跟踪 / 跌倒恢复 / 混合专家
+- Summary: 门控网络根据本体感觉历史融合跟踪与恢复专家的输出。训练时用隐藏的起身参考引导恢复，原动作指令始终向前推进。
+- Notes: 作者报告，在 MuJoCo 的 100 次配对推倒试验中全部恢复成功。G1 真机仅作定性演示。[阅读笔记](notes/stablemimic.md)。
+
 ### DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking
 - Link: https://arxiv.org/abs/2611.32944
 - Source: arXiv

@@ -10,6 +10,7 @@
 | 笔记 | 论文 | 进度 |
 | --- | --- | --- |
 | [supermimic.md](supermimic.md) | SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model（CoRL 2026） | 正文已读完 |
+| [stablemimic.md](stablemimic.md) | StableMimic: Smooth Human-Like Recovery for Humanoid Motion Tracking（arXiv 2026） | 已核对门控输入、恢复奖励与评测口径 |
 | [dynamimic.md](dynamimic.md) | DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking（arXiv 2026） | 已核对接触监督、GPU 并行求导与训练耗时 |
 | [morphmimic.md](morphmimic.md) | MorphMimic: Morphology-Conditioned World Model and Policy Sharing Across Humanoids（技术报告草稿） | 已读至第 III 节，已核对数据与真机实验 |
 | [canonmimic.md](canonmimic.md) | CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids（arXiv 2026） | 已核对方法、数据与消融实验 |
