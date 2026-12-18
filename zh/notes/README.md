@@ -31,9 +31,15 @@
 
 **撤回提示**　[Beyond Retargeting](https://arxiv.org/abs/2610.07891) 已于 2026-11-09 由作者撤回，原因涉及尚待完成的数据使用许可与内部开源合规审查。总表仅保留历史记录。
 
+## 跨论文专题笔记
+
+| 笔记 | 范围 | 进度 |
+| --- | --- | --- |
+| [dynamics-vs-kinematic-retargeting.md](dynamics-vs-kinematic-retargeting.md) | 动力学感知与运动学动作重定向对比（20 篇 arXiv 论文 + `blinkReactor`） | 已整理对照证据、薄弱主张与可孤立实验 |
+
 ## 人形动作重定向待读清单
 
-可先回顾 [SuperMimic 笔记](supermimic.md)。前四篇为必读论文，后两篇用于对照轨迹优化方法。
+可先回顾 [SuperMimic 笔记](supermimic.md)与[动力学与运动学重定向对比笔记](dynamics-vs-kinematic-retargeting.md)。前四篇为必读论文，后两篇用于对照轨迹优化方法。
 
 1. [TrackBack](https://arxiv.org/abs/2612.16392) — 读式 (4)–(5) 和表 S5。哪些监督目标保持不变？执行误差下降是否带来更高的完成率？
 2. [Trust What Repeats](https://arxiv.org/abs/2611.27648) — 按梯度大小对照世界模型预测的回报变化与仿真器实测值。

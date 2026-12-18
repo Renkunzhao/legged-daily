@@ -109,7 +109,21 @@
 - Format: NPZ
 - Access: open
 - License: MIT
+- Paper: https://arxiv.org/abs/2509.26633
 - Summary: Interaction-preserving retargets for loco-manipulation and terrain skills.
+
+### PHUMA
+- Link: https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA
+- Category: robot motion / video-derived motion
+- Subject: humanoid (Unitree G1, Unitree H1-2)
+- Content: paper reports 73.0 h of curated mocap and internet-video locomotion; public Hugging Face archive (`data.zip`, 3.42 GB) is a partial release excluding LAFAN1- and LocoMuJoCo-derived clips
+- Format: per-clip `.npy` arrays (`root_trans`, `root_ori`, `dof_pos`, `fps`)
+- Access: open (partial release; excluded upstream-licensed subsets require local reconstruction)
+- License: Apache-2.0 on Hugging Face; upstream source licenses still apply
+- Paper: https://arxiv.org/abs/2510.26236
+- Code: https://github.com/DAVIAN-Robotics/PHUMA
+- Summary: Curated humanoid locomotion dataset built with physics-aware filtering and PhySINK kinematic retargeting, with zero-shot G1 hardware transfer reported in CoRL 2026.
+- Notes: Do not treat the 3.42 GB Hugging Face archive as the full 73-hour set; follow the companion repository for LAFAN1 and LocoMuJoCo reconstruction.
 
 </details>
 

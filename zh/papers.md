@@ -257,9 +257,10 @@
 - Source: arXiv
 - Date: 2026-12-10
 - Authors: Tianyu Xiong, Yi Lu, Qingrui Zhao, Xiao-Xiao Long, Qiu Shen, Xun Cao
+- Project: https://bear-ty.github.io/Trackback_web/
 - Topics: 人形机器人 / 动作修正 / 可微世界模型
 - Summary: 固定根轨迹，将执行误差通过冻结的跟踪器和学习得到的世界模型反传，修正关节参考。训练后的网络通过一次前向推理完成修正。
-- Notes: [表 S5](https://arxiv.org/pdf/2612.16392#page=16) 中，仅用残差模块时，LAFAN1 S5 平均刚体位置误差从 177.58 降至 167.56 mm。2,232 个窗口中，完成数仅从 1,942 增至 1,944。评测使用 MuJoCo 中的 G1 仿真模型。
+- Notes: [表 S5](https://arxiv.org/pdf/2612.16392#page=16) 中，仅用残差模块时，LAFAN1 S5 平均刚体位置误差从 177.58 降至 167.56 mm。2,232 个窗口中，完成数仅从 1,942 增至 1,944。评测使用 MuJoCo 中的 G1 仿真模型。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### Trust What Repeats: Capped World-Model Policy Gradients for Humanoid Motion Tracking
 - Link: https://arxiv.org/abs/2611.27648
@@ -280,7 +281,7 @@
 - Project: https://nju3dv-humanoidgroup.github.io/nmr.github.io/
 - Topics: 人形机器人 / 神经网络重定向 / 物理监督
 - Summary: NMR 将人体动作聚类，用强化学习专家修复含噪示范，再用所得轨迹监督 CNN–Transformer 对整段动作进行重定向。
-- Notes: 可与 SMR 对照训练标签的生成方式以及推理时是否需要未来帧。
+- Notes: 可与 SMR 对照训练标签的生成方式以及推理时是否需要未来帧。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### SMR: Learning Streaming Motion Retargeting from Human Motion Semantics
 - Link: https://arxiv.org/abs/2610.29169
@@ -290,7 +291,7 @@
 - Project: https://logosintelligencelab.github.io/SMR/
 - Topics: 人形机器人 / 流式重定向 / 模仿学习
 - Summary: 物理仿真中的专家跟踪人体关键点、朝向和速度。因果 Transformer 从筛选后的成功执行轨迹中学习，仅依靠当前帧与历史帧完成流式重定向。
-- Notes: 注意区分专家接收的任务空间目标和学生生成的机器人关节参考。论文使用同一个下游控制器评测不同方法的输出。
+- Notes: 注意区分专家接收的任务空间目标和学生生成的机器人关节参考。论文使用同一个下游控制器评测不同方法的输出。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### SPARK: Skeleton-Parameter Aligned Retargeting on Humanoid Robots with Kinodynamic Trajectory Optimization
 - Link: https://arxiv.org/abs/2603.11480
@@ -299,16 +300,103 @@
 - Authors: Hanwen Wang, Qiayuan Liao, Bike Zhang, Kunzhao Ren, Koushil Sreenath, Xiaobin Xiong
 - Topics: 人形机器人 / 骨架对齐 / 运动学与动力学联合轨迹优化
 - Summary: 先将人体骨架标定到目标机器人尺寸，再通过运动学优化和逆动力学逐步构造初值，最后联合优化机器人运动和关节力矩。
-- Notes: 该方法同时输出状态轨迹与力矩曲线。可对照 Roto，逐阶段检查引入了哪些约束。
+- Notes: 该方法同时输出状态轨迹与力矩曲线。可对照 Roto，逐阶段检查引入了哪些约束。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### DynaRetarget: Dynamically-Feasible Retargeting using Sampling-Based Trajectory Optimization
 - Link: https://arxiv.org/abs/2602.06827
 - Source: arXiv
 - Date: 2026-02-06
-- Authors: Victor Dhedin, Ilyass Taouil, Shafeef Omar, Dian Yu, Kun Tao, Angela Dai, Majid Khadiv
+- Authors: Victor Dhédin, Ilyass Taouil, Shafeef Omar, Dian Yu, Kun Tao, Angela Dai, Majid Khadiv
 - Topics: 人形机器人 / 移动操作 / 基于采样的轨迹优化
 - Summary: 在仿真中采样候选控制序列，逐步推进优化时域，修正长时人形机器人与物体交互中的运动学参考轨迹。
-- Notes: 作者评测了数百条示范，并在相同跟踪目标下改变物体质量、尺寸与几何形状。
+- Notes: 作者评测了数百条示范，并在相同跟踪目标下改变物体质量、尺寸与几何形状。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### Direct Dynamic Retargeting for Humanoid Imitation Learning from Videos
+- Link: https://arxiv.org/abs/2605.23762
+- Source: arXiv
+- Date: 2026-05-22
+- Authors: Constant Roux, Ludovic De Matteïs, Mathias Gatineau, Armand Jordana, Valentin Guillet, Nicolas Mansard, Olivier Stasse, Philippe Souères
+- Project: https://gepetto.github.io/robot-motion/ddr/
+- Topics: 人形机器人 / 动力学重定向 / 采样式 MPC / 视频模仿学习
+- Summary: 在 MuJoCo（Hydrax）中通过任务空间交叉熵采样式 MPC 直接跟踪单目视频与 AMASS ACCAD 的人体关键点，仅将几何重定向用作热启动且无需接触标注；RL 策略零样本迁移至 Unitree H1-2 和 R1。
+- Notes: v2（2026-11-17）列出 8 位作者（第三位新增 Mathias Gatineau）。论文报告接触不匹配率低于几何重定向（Monocular-Video 上 8.1% vs. 17.9%），ACCAD 骨盆 10 cm 内成功率高于关节空间动力学基线（55.8% vs. 31.1%），单张 H100 上每秒动作耗时约 45 秒至 3 分钟。仅限平地；PDF 承诺开源代码与 AMASS 参考数据但未印出仓库链接。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### Dense Temporal Motion Retargeting for Legged Robots
+- Link: https://arxiv.org/abs/2609.38617
+- Source: arXiv
+- Date: 2026-09-29
+- Authors: Jaeryeong Kim, Taerim Yoon, Jin Cheng, Sungjoon Choi, Stelian Coros
+- Project: https://jaeryeongnicolekim.com/Dense-Temporal-Motion-Retargeting-For-Legged-Robots/
+- Topics: 腿足机器人 / 时序重定向 / 采样式 MPC / 动力学可行性
+- Summary: 从运动学重定向（SoMa-RT）出发，在 MuJoCo Warp 中用 MPPI 联合优化控制输入与每步时间缩放，覆盖 999 条 BONES-SEED 片段及 Unitree G1、R1、H1-2、Booster T1（另含两条 Go1 片段），并在 G1 真机验证。
+- Notes: 报告在四款人形上相对 SoMa-RT 中位下游跟踪误差降低 13.4%（Q25 降 1.8%，Q75 降 14.9%），求解速度约为 STMR 的 19 倍（RTX 4090 上约为动作时长的 80–100 倍）。跟踪误差是在训练片段上对照各方法自身生成的参考轨迹计算。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### ReActor: Reinforcement Learning for Physics-Aware Motion Retargeting
+- Link: https://arxiv.org/abs/2605.06593
+- Source: ACM TOG / SIGGRAPH 2026 / arXiv
+- Date: 2026-05-07
+- Authors: David Müller, Agon Serifi, Sammy Christen, Ruben Grandia, Espen Knoop, Moritz Bächer
+- Topics: 人形机器人 / 物理感知重定向 / 双层优化 / 强化学习
+- Summary: 在 Isaac Sim 中将动作重定向建模为双层优化：下层为允许残差根部外力的 RL 跟踪策略，上层优化各刚体目标偏移；评测涵盖 Unitree G1、Lima（含真机）与 ANYmal D。
+- Notes: 发表于 ACM Trans. Graph. 45(4), Art. 97（2026 年 7 月）。报告在过滤后的 AMASS 上自穿模与地面穿模均为 0.00，下游无残差外力 G1 跟踪成功率 97.45%（GMR 89.93%、OmniRetarget 95.51%），单 GPU 约 6.5 小时。下游误差按各方法自身参考计算。社区复现见 [blinkReactor](repos.md#blinkreactor)。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### RoboForge: Cross-space Motion Refinement for Physically Executable Humanoid Whole-body Tracking
+- Link: https://arxiv.org/abs/2603.17927
+- Source: arXiv
+- Date: 2026-03-18
+- Authors: Xichen Yuan, Zhe Li, Zhenzhe Zhang, Yangyang Wei, Xinying Guo, Shanghang Zhang, Jianfei Yang
+- Topics: 人形机器人 / 参考轨迹修正 / 采样式优化 / 动作跟踪
+- Summary: 面向 Unitree G1 的三阶段参考修正框架，依次结合扩散模型人体空间修补、运动学接触与自碰撞修复，以及物理仿真中的退火采样式 PD 控制优化，并在真机上演示 30 余条动作。
+- Notes: v3 发布于 2026-11-19。在 GMR 与冻结 BeyondMimic 跟踪器下，报告分阶段成功率由 89.51% → 90.14%（人体修补）→ 93.75%（运动学修复）→ 96.20%（退火动力学）。误差对照修正后的参考轨迹测得；未报告计算耗时与相对原始人体动作的偏离量。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### OmniTrack: General Motion Tracking via Physics-Consistent Reference
+- Link: https://arxiv.org/abs/2602.23832
+- Source: arXiv
+- Date: 2026-02-27
+- Authors: Yuhan Li, Peiyuan Zhi, Yunshen Wang, Tengyu Liu, Sixu Yan, Wenyu Liu, Xinggang Wang, Baoxiong Jia, Siyuan Huang
+- Project: https://omnitrack-humanoid.github.io/
+- Topics: 人形机器人 / 通用动作跟踪 / 物理一致参考 / 遥操作
+- Summary: 面向 Unitree G1 的两阶段框架：先由 Isaac Lab 中的特权通用策略将运动学重定向转换为物理一致的仿真轨迹，再用这些轨迹训练可部署的部分观测跟踪器，并在真机实现长达一小时的连续跟踪及连续 17 次侧空翻。
+- Notes: 报告消除参考中的穿模与悬空，40 条 LAFAN1 受推扰成功率从 88.18% 提至 92.57%（对照原始参考评测），24 条高难子集达 84.81%（BeyondMimic 70.04%），未见 KIT 动作上为 96.88% vs. 96.52–96.56%。第二阶段还额外引入基于 rollout 数据的接触与平滑奖励。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### HuMBLE: Human Motion-Driven Behavior Learning for Embodied Locomotion
+- Link: https://arxiv.org/abs/2610.10489
+- Source: arXiv
+- Date: 2026-10-07
+- Authors: Mike Zhang, Dongho Kang, Kevin Bergamin, Nicola Burger, Robin Deits, Jonathan Foster, Bilal Hammoud, Katie Hughes, Francesco Iacobelli, Twan Koolen, M. Eva Mungai, Zach Nobles, Shane Rozen-Levy, Jean Pierre Sleiman, Fangzhou Yu, Yunbo Zhang, Alfred Rizzi, Jessica Hodgins, Scott Kuindersma, Yeuhi Abe, Sylvain Bertrand, Farbod Farshidian
+- Topics: 人形机器人 / 运动控制 / 教师-学生蒸馏 / 人体动作先验
+- Summary: 利用约 3 小时自采动捕数据在 Isaac Lab 中训练参考条件化教师策略，蒸馏为仅需本体感觉与平面速度指令的行走策略并经多任务 RL 微调，在 Atlas R1、Atlas D1 与 Unitree G1 上验证。
+- Notes: 采用两阶段运动学重定向并按 `1/sqrt(scale)` 缩放帧率以维持名义重力，动力学可行性交由 RL 解决。未单独消融时间缩放；论文承诺释放人体与 G1 数据集但未印出链接。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking
+- Link: https://arxiv.org/abs/2510.02252
+- Source: arXiv
+- Date: 2025-10-02
+- Authors: João Pedro Araújo, Yanjie Ze, Pei Xu, Jiajun Wu, C. Karen Liu
+- Code: https://github.com/YanjieZe/GMR
+- Project: https://jaraujo98.github.io/retargeting_matters
+- Topics: 人形机器人 / 运动学重定向 / 动作跟踪 / 评测
+- Summary: 在 21 条 LAFAN1 序列上系统比较 PHC、ProtoMotions、基于 Mink 的 GMR 与 Unitree 重定向对 Unitree G1 单动作 BeyondMimic RL 跟踪策略的影响（Isaac Sim 与 MuJoCo）。
+- Notes: 报告 21 条序列中有 14 条在所有重定向方法下成功率均超过 98%，并将失败归因于地面穿模、自穿模与关节突变等运动学伪影。配套仓库见 [GMR](repos.md#gmr)。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### Kinodynamic Motion Retargeting for Humanoid Locomotion via Multi-Contact Whole-Body Trajectory Optimization
+- Link: https://arxiv.org/abs/2603.09956
+- Source: arXiv
+- Date: 2026-03-10
+- Authors: Xiaoyu Zhang, Steven Haener, Varun Madabushi, Maegan Tucker
+- Topics: 人形机器人 / 运动学与动力学重定向 / 轨迹优化 / 地面反作用力
+- Summary: 将人形行走重定向（KDMR）建模为多接触全身轨迹优化（CasADi/Pinocchio），结合刚体动力学、力矩约束以及由实测人体地面反作用力提取的脚跟/脚尖接触时序，随后在 Unitree G1 真机部署 BeyondMimic 跟踪策略。
+- Notes: v2 发布于 2026-07-30。在 100 次 rollout 中报告相对 GMR 全局刚体跟踪误差降低 38.1%（行走）和 46.8%（扭转），均对照各自训练参考评测；800 帧求解耗时 88.6–282.4 秒（GMR 为 7–10 秒）。仅评测两条带测力台数据的动作；PDF 仅印出匿名代码链接。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### A Scalable Whole-body Motion Transfer via Implicit Kinodynamic Motion Retargeting
+- Link: https://arxiv.org/abs/2509.15443
+- Source: arXiv / RSS 2026 Workshop
+- Date: 2025-09-18
+- Authors: Xingyu Chen, Hanyu Wu, Sikai Wu, Mingliang Zhou, Diyun Xiang, Haodong Zhang, Yangchen Zhou, Yukang Gao, Yi Gu, Renjing Xu
+- Project: https://cybercal.github.io/webpage.ikmr
+- Topics: 人形机器人 / 神经网络重定向 / 物理先验微调
+- Summary: 提出基于图卷积双自编码器的隐式运动动力学重定向（IKMR），在 2,200 对 AMASS 人体-G1 动作上预训练并用物理仿真中 440 条 RL 策略轨迹微调，报告约 5,000 fps 吞吐及真机部署。
+- Notes: v2 发布于 2026-06-30。物理微调在 2,400 条片段上将平均关节加速度由 30.20 降至 29.15 rad/s²、加加速度由 456.60 降至 435.37 rad/s³；未报告预训练与微调模型的下游跟踪对比。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### StableMimic: Smooth Human-Like Recovery for Humanoid Motion Tracking - Learning Beyond the Tracking Distribution for Structured Post-Fall Behavior
 - Link: https://arxiv.org/abs/2608.02385
@@ -479,6 +567,16 @@
 - Summary: 使用 conditional adversarial motion priors 学习多技能腿足运动，把 AMP 式模仿目标和 skill-conditioned control 连接起来。
 - Notes: 后续重点看条件表示、discriminator 结构和 skill-library 假设，并与 MoE / skill-switching 方法对比。
 
+### Spatio-Temporal Motion Retargeting for Quadruped Robots
+- Link: https://arxiv.org/abs/2404.11557
+- Source: T-RO / arXiv
+- Date: 2024-04-17
+- Authors: Taerim Yoon, Dongho Kang, Seungmin Kim, Jin Cheng, Minsung Ahn, Stelian Coros, Sungjoon Choi
+- Project: https://taerimyoon.me/Spatio-Temporal-Motion-Retargeting-for-Quadruped-Robots/
+- Topics: 四足机器人 / 时空重定向 / 轨迹优化 / 模仿学习
+- Summary: 两阶段四足动作重定向框架（STMR）：先进行带足端防滑移与穿模约束的空间重定向，再在 MuJoCo 模型控制器外层用贝叶斯优化调整分段时长，最后在 Isaac Gym 中训练残差 RL 策略并部署至 Unitree Go1、Go2、AlienGo 和 B2。
+- Notes: 发表于 IEEE Transactions on Robotics, vol. 41, pp. 5471–5490, 2025（v3 发布于 2025-07-24）。报告在 6 条动作与 3 款四足上 DTW 跟踪误差 48.7 mm（无时序缩放 88.4 mm、仅空间阶段 154.2 mm；评测前先将原动作时长拉长 2 倍）。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
 </details>
 
 <details>
@@ -527,6 +625,28 @@
 - Summary: 通过 tactile alignment 进行人到机器人的策略迁移。
 - Notes: PDF: https://arxiv.org/pdf/2602.13579。
 
+### SPIDER: Scalable Physics-Informed Dexterous Retargeting
+- Link: https://arxiv.org/abs/2511.09484
+- Source: arXiv
+- Date: 2025-11-12
+- Authors: Chaoyi Pan, Changhao Wang, Haozhi Qi, Julen Urain, Zixi Liu, Homanga Bharadhwaj, Akash Sharma, Tingfan Wu, Guanya Shi, Jitendra Malik, Francois Hogan
+- Code: https://github.com/facebookresearch/spider
+- Project: https://jc-bao.github.io/spider-project
+- Dataset: https://huggingface.co/datasets/retarget/retarget_full
+- Topics: 灵巧操作 / 人形移动操作 / 物理重定向 / 采样式优化
+- Summary: 面向 9 种本体（灵巧手与人形机器人）的物理在环采样式重定向框架，支持 Isaac Gym、Genesis 与 MuJoCo Warp 及可选虚拟接触引导，报告计算开销约为 RL 基线的 1/10，并发布仿真手-物交互数据集。
+- Notes: v3 发布于 2026-09-26。人形部分报告在 LAFAN1 与 AMASS 上相对 GMR 降低开环回放误差并改善人形搬箱抓取；真机实验仅覆盖机械臂-灵巧手操作。配套仓库见 [SPIDER](repos.md#spider)。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model
+- Link: https://arxiv.org/abs/2611.41056
+- Source: arXiv
+- Date: 2026-11-30
+- Authors: Tenghui Wang, Kaiwen Song, Kerui Ren, Xijie Yang, Xinzhe Wang, Xingyu Miao, Yuanbo Xiangli, Tao Lu, Mulin Yu, Feng Gao
+- Project: https://sanbens.github.io/dexify/
+- Topics: 灵巧操作 / 物理重定向 / 可微世界模型
+- Summary: 在 MuJoCo Warp 中通过接触感知可微世界模型反传梯度训练单一跟踪策略，约 15.3 GPU 小时即将 26,748 条运动学手-物片段（37.28 小时、3,406 个物体）转换为 XHAND 与 Sharpa Wave 的物理可行轨迹。
+- Notes: 非腿足机器人（浮动腕部灵巧手）；因涉及可微世界模型重定向并与 SPIDER 对比而收录。主实验采用 4 倍 XHAND 手指力矩上限（零样本转换率 51.0% vs. SPIDER 49.4%）；在真实力矩上限下零样本转换率降至 31.0%（SPIDER 为 42.4%）。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
 </details>
 
 <details>
@@ -540,6 +660,18 @@
 - Topics: quadruped / dataset / perception / state estimation / navigation / SLAM
 - Summary: ETH RSL 用 ANYmal-D 在多样室内外环境中采集的大规模多模态腿足机器人数据集，包含高精度 ground truth。
 - Notes: 对需要真实腿足数据的感知、状态估计和导航工作特别重要。
+
+### PHUMA: Physically Reliable Humanoid Locomotion Dataset
+- Link: https://arxiv.org/abs/2510.26236
+- Source: CoRL 2026 / arXiv
+- Date: 2025-10-30
+- Authors: Kyungmin Lee, Sibeen Kim, Youngdo Lee, Minho Park, Hyunseung Kim, Dongyoon Hwang, Donghu Kim, Hojoon Lee, Jaegul Choo
+- Code: https://github.com/DAVIAN-Robotics/PHUMA
+- Project: https://davian-robotics.github.io/PHUMA/
+- Dataset: https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA
+- Topics: 人形机器人 / 数据集 / 物理约束运动学重定向 / 数据筛选
+- Summary: 结合物理感知筛选与 PhySINK（带关节可行性、贴地与防滑项的体型自适应 IK），从动捕与网络视频构建 73 小时 Unitree G1/H1-2 运动数据集，并在 G1 上实现零样本真机迁移。
+- Notes: CoRL 2026（v3 发布于 2026-10-12）。报告 PhySINK 在 PHUMA Test 上跟踪成功率 79.5%（不加物理项的体型自适应 IK 为 76.2%、GMR 为 61.7%），Humanoid-X 筛选后成功率由 50.6% 提至 87.0%。配套[数据集](datasets.md#phuma)与[仓库](repos.md#phuma)。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 </details>
 
@@ -607,6 +739,17 @@
 - Topics: 人形机器人 / 移动操作 / 稀疏跟踪
 - Summary: 分别训练视觉规划器与全身跟踪器，两者共用人体示范中躯干、双腕和双脚的位姿。作者在 G1 真机上演示了搬箱。
 - Notes: 第 IV-C.1 节说明逆运动学如何为风格奖励、回合初态和图像编辑提供姿态。[阅读笔记](notes/workhorse.md)
+
+### OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction
+- Link: https://arxiv.org/abs/2509.26633
+- Source: arXiv
+- Date: 2025-09-30
+- Authors: Lujie Yang, Xiaoyu Huang, Zhen Wu, Angjoo Kanazawa, Pieter Abbeel, Carmelo Sferrazza, C. Karen Liu, Rocky Duan, Guanya Shi
+- Project: https://omniretarget.github.io
+- Dataset: https://huggingface.co/datasets/omniretarget/OmniRetarget_Dataset
+- Topics: 人形机器人 / 运动学重定向 / 交互网格 / 移动操作
+- Summary: 基于交互网格的运动学数据生成引擎（使用 Drake 自动微分），在碰撞、关节限位与足部接触约束下保持机器人-物体-地形空间接触关系，将动力学适配交由下游 Unitree G1 真机 RL 策略完成。
+- Notes: v3 发布于 2026-06-15。报告机器人-物体与机器人-地形下游 RL 成功率分别为 82.20% 与 94.73%（GMR 为 50.83% 与 78.94%），LAFAN1 纯运动任务上 Unitree 重定向与 OmniRetarget 均为 100%。配套[数据集](datasets.md#omniretarget-dataset)。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation
 - Link: https://arxiv.org/abs/2611.00193
@@ -1142,7 +1285,7 @@
 - 项目： https://supermimic.github.io/
 - 主题： 人形机器人 / 可微世界模型 / 基于模型的学习 / 动作跟踪 / 仿真到真机
 - 摘要： 利用刚体仿真器的状态转移训练统一可微世界模型，再通过短时想象轨迹的解析梯度训练通用动作跟踪策略，并迁移到真实 Unitree G1。
-- 备注： arXiv 明确注明已被 CoRL 2026 接收为 Oral；尚未核实正式论文集出版。论文报告单 GPU 训练 3 小时超过 SONIC 基线回报，在 129,514 段测试动作中失败 25 段；这些数字为论文报告的特定基准结果。已出现在 2026-10-22 草稿中，本次按用户要求补充保留。阅读笔记：[notes/supermimic.md](notes/supermimic.md)。
+- 备注： arXiv 明确注明已被 CoRL 2026 接收为 Oral；尚未核实正式论文集出版。论文报告单 GPU 训练 3 小时超过 SONIC 基线回报，在 129,514 段测试动作中失败 25 段；这些数字为论文报告的特定基准结果。已出现在 2026-10-22 草稿中，本次按用户要求补充保留。阅读笔记：[notes/supermimic.md](notes/supermimic.md)、[动力学与运动学重定向对比](notes/dynamics-vs-kinematic-retargeting.md)。
 
 ### FIBER: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
 - 链接： https://arxiv.org/abs/2610.24675

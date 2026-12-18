@@ -235,6 +235,7 @@
 - Robot Type: humanoid
 - Simulator: MuJoCo
 - Deploy: sim
+- Paper: https://arxiv.org/abs/2510.02252
 - Summary: Real-time CPU retargeting from human motion to multiple humanoid robot models using MuJoCo and Mink.
 - Notes: MIT. [GMR-GPU](#gmr-gpu) is an independent PyTorch implementation.
 
@@ -273,6 +274,36 @@
 - Deploy: data
 - Summary: Supports human-to-robot and robot-to-robot motion transfer with a calibration UI and batch scripts. The Newton backend solves multiple clips in parallel on CUDA.
 - Notes: Apache-2.0. The [CLI](https://github.com/Roboparty/human-humanoid-tools/blob/main/docs/cli.md) defaults to CPU FRAX when installed. Select `--backend newton` for GPU IK on flat terrain.
+
+### blinkReactor
+- Link: https://github.com/RoboticsResearchHubVN/blinkReactor
+- Category: retargeting
+- Robot Type: humanoid (Unitree G1)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2605.06593
+- Summary: Open-source reproduction of ReActor for Unitree G1 that trains the tracking policy through a learned differentiable world model instead of model-free RL, with motion export and live Blender editing.
+- Notes: MIT code; no motion datasets are bundled (upstream AMASS, SMPL-X, BONES-SEED, and LAFAN1 CC BY-NC-ND 4.0 terms apply to derived checkpoints/media). Reports 11,296 AMASS clips (42 h) in 8.5 h on one RTX 5090; exported trajectories retain a residual root wrench and have not been tested on hardware. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### SPIDER
+- Link: https://github.com/facebookresearch/spider
+- Category: retargeting
+- Robot Type: humanoid / dexterous hand
+- Simulator: Isaac Gym / Genesis / MuJoCo Warp
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2511.09484
+- Summary: Physics-in-the-loop sampling-based retargeting framework across dexterous hands and humanoids with optional virtual contact guidance, plus downloader and Viser inspection tooling.
+- Notes: CC-BY-NC code license (Meta). Companion Hugging Face release `retarget/retarget_full` (Apache-2.0) contains 7,876 verified right-hand dexterous manipulation trajectories. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### PHUMA
+- Link: https://github.com/DAVIAN-Robotics/PHUMA
+- Category: retargeting / dataset tooling
+- Robot Type: humanoid (Unitree G1, Unitree H1-2)
+- Simulator: Isaac Sim / MuJoCo
+- Deploy: data
+- Paper: https://arxiv.org/abs/2510.26236
+- Summary: Official code for the PHUMA dataset, implementing physics-aware motion curation, PhySINK shape-adaptive kinematic retargeting with grounding and anti-skating constraints, and dataset reconstruction scripts.
+- Notes: Apache-2.0. Needed to reconstruct LAFAN1- and LocoMuJoCo-derived subsets excluded from the public [PHUMA dataset](datasets.md#phuma) archive.
 
 ### Kimodo
 - Link: https://research.nvidia.com/labs/sil/projects/kimodo/

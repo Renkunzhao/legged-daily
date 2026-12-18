@@ -31,9 +31,15 @@ For background, read [AMP](https://arxiv.org/abs/2104.02180) for style rewards, 
 
 **Withdrawal notice.** The authors withdrew [Beyond Retargeting](https://arxiv.org/abs/2610.07891) on 2026-11-09 pending data-use permission and internal open-source compliance review. The index retains the record for historical context only.
 
+## Cross-paper syntheses
+
+| Note | Scope | Status |
+| --- | --- | --- |
+| [dynamics-vs-kinematic-retargeting.md](dynamics-vs-kinematic-retargeting.md) | Dynamics-aware vs. kinematic motion retargeting (20 arXiv papers + `blinkReactor`) | comparative evidence, caveats, and isolation audit compiled |
+
 ## Reading queue for humanoid motion retargeting
 
-Start with the [SuperMimic notes](supermimic.md) for background. The first four papers are core reading. The final two cover trajectory optimization baselines.
+Start with the [SuperMimic notes](supermimic.md) and the [dynamics-vs-kinematic retargeting synthesis](dynamics-vs-kinematic-retargeting.md) for background. The first four papers are core reading. The final two cover trajectory optimization baselines.
 
 1. [TrackBack](https://arxiv.org/abs/2612.16392) — Read equations (4)–(5) and Table S5. Which targets stay fixed, and do smaller execution errors improve completion?
 2. [Trust What Repeats](https://arxiv.org/abs/2611.27648) — Compare predicted return changes with simulator measurements across gradient magnitudes.

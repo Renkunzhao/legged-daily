@@ -257,9 +257,10 @@
 - Source: arXiv
 - Date: 2026-12-10
 - Authors: Tianyu Xiong, Yi Lu, Qingrui Zhao, Xiao-Xiao Long, Qiu Shen, Xun Cao
+- Project: https://bear-ty.github.io/Trackback_web/
 - Topics: humanoid / motion refinement / differentiable world model
 - Summary: Backpropagates execution errors through a frozen tracker and a learned world model to refine joint references while keeping the root path fixed. A trained network applies the edits in one forward pass.
-- Notes: In [Table S5](https://arxiv.org/pdf/2612.16392#page=16), the residual-only model reduces mean body position error on LAFAN1 S5 from 177.58 to 167.56 mm. Completed windows change only from 1,942 to 1,944 of 2,232. The authors evaluate a Unitree G1 in MuJoCo simulation.
+- Notes: In [Table S5](https://arxiv.org/pdf/2612.16392#page=16), the residual-only model reduces mean body position error on LAFAN1 S5 from 177.58 to 167.56 mm. Completed windows change only from 1,942 to 1,944 of 2,232. The authors evaluate a Unitree G1 in MuJoCo simulation. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### Trust What Repeats: Capped World-Model Policy Gradients for Humanoid Motion Tracking
 - Link: https://arxiv.org/abs/2611.27648
@@ -280,7 +281,7 @@
 - Project: https://nju3dv-humanoidgroup.github.io/nmr.github.io/
 - Topics: humanoid / neural retargeting / physics supervision
 - Summary: NMR clusters human motions and trains reinforcement learning experts to refine noisy demonstrations. The resulting trajectories supervise a CNN–Transformer that retargets whole sequences.
-- Notes: Compare with SMR on two choices that affect deployment cost, namely how training targets are produced and whether the model needs future frames.
+- Notes: Compare with SMR on two choices that affect deployment cost, namely how training targets are produced and whether the model needs future frames. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### SMR: Learning Streaming Motion Retargeting from Human Motion Semantics
 - Link: https://arxiv.org/abs/2610.29169
@@ -290,7 +291,7 @@
 - Project: https://logosintelligencelab.github.io/SMR/
 - Topics: humanoid / streaming retargeting / imitation learning
 - Summary: Physics experts track human landmarks, orientations and velocities in simulation. A causal Transformer learns from the successful, filtered executions to retarget incoming motion without future frames.
-- Notes: Compare the expert’s task-space targets with the student’s robot joint references. The paper evaluates the outputs under a common downstream controller.
+- Notes: Compare the expert’s task-space targets with the student’s robot joint references. The paper evaluates the outputs under a common downstream controller. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### SPARK: Skeleton-Parameter Aligned Retargeting on Humanoid Robots with Kinodynamic Trajectory Optimization
 - Link: https://arxiv.org/abs/2603.11480
@@ -299,16 +300,103 @@
 - Authors: Hanwen Wang, Qiayuan Liao, Bike Zhang, Kunzhao Ren, Koushil Sreenath, Xiaobin Xiong
 - Topics: humanoid / skeleton alignment / kinodynamic trajectory optimization
 - Summary: Calibrates a human skeleton to the robot’s dimensions, then uses kinematic optimization and inverse dynamics to initialize a joint optimization of robot motion and torques.
-- Notes: The method outputs both state trajectories and torque profiles. Compare the constraints enforced at each stage with those in Roto.
+- Notes: The method outputs both state trajectories and torque profiles. Compare the constraints enforced at each stage with those in Roto. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### DynaRetarget: Dynamically-Feasible Retargeting using Sampling-Based Trajectory Optimization
 - Link: https://arxiv.org/abs/2602.06827
 - Source: arXiv
 - Date: 2026-02-06
-- Authors: Victor Dhedin, Ilyass Taouil, Shafeef Omar, Dian Yu, Kun Tao, Angela Dai, Majid Khadiv
+- Authors: Victor Dhédin, Ilyass Taouil, Shafeef Omar, Dian Yu, Kun Tao, Angela Dai, Majid Khadiv
 - Topics: humanoid / loco-manipulation / sampling-based trajectory optimization
 - Summary: Refines kinematic trajectories by sampling candidate controls in simulation and progressively advancing the optimization horizon for long humanoid–object interactions.
-- Notes: The authors evaluate hundreds of demonstrations and vary object mass, size and geometry under a common tracking objective.
+- Notes: The authors evaluate hundreds of demonstrations and vary object mass, size and geometry under a common tracking objective. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### Direct Dynamic Retargeting for Humanoid Imitation Learning from Videos
+- Link: https://arxiv.org/abs/2605.23762
+- Source: arXiv
+- Date: 2026-05-22
+- Authors: Constant Roux, Ludovic De Matteïs, Mathias Gatineau, Armand Jordana, Valentin Guillet, Nicolas Mansard, Olivier Stasse, Philippe Souères
+- Project: https://gepetto.github.io/robot-motion/ddr/
+- Topics: humanoid / dynamic retargeting / sampling-based MPC / imitation from video
+- Summary: Uses task-space cross-entropy-method MPC in MuJoCo (Hydrax) to track human keypoints directly from monocular video and AMASS ACCAD, using geometric retargeting only as a warm start and without contact annotations; RL policies transfer zero-shot to Unitree H1-2 and R1.
+- Notes: v2 (2026-11-17) lists eight authors, adding Mathias Gatineau in third position. Reports lower contact mismatch than geometric retargeting (8.1% vs. 17.9% on Monocular-Video) and higher ACCAD pelvis-within-10-cm rate than a joint-space dynamic baseline (55.8% vs. 31.1%), at ~45 s–3 min per second of motion on one H100. Flat ground only; code and AMASS references are promised in the PDF without a printed repository URL. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### Dense Temporal Motion Retargeting for Legged Robots
+- Link: https://arxiv.org/abs/2609.38617
+- Source: arXiv
+- Date: 2026-09-29
+- Authors: Jaeryeong Kim, Taerim Yoon, Jin Cheng, Sungjoon Choi, Stelian Coros
+- Project: https://jaeryeongnicolekim.com/Dense-Temporal-Motion-Retargeting-For-Legged-Robots/
+- Topics: legged / temporal retargeting / sampling-based MPC / dynamic feasibility
+- Summary: Jointly optimizes motor control and per-step timing via MPPI in MuJoCo Warp starting from a kinematic retarget (SoMa-RT) across 999 BONES-SEED clips on Unitree G1, R1, H1-2, and Booster T1 (plus two Go1 clips), with G1 hardware transfer.
+- Notes: Reports −13.4% median downstream tracking error versus SoMa-RT across four humanoids (−1.8% on Q25, −14.9% on Q75) and ~19× faster runtime than STMR (80–100× clip duration on an RTX 4090). Tracking errors are evaluated against each method's own reference on training clips. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### ReActor: Reinforcement Learning for Physics-Aware Motion Retargeting
+- Link: https://arxiv.org/abs/2605.06593
+- Source: ACM TOG / SIGGRAPH 2026 / arXiv
+- Date: 2026-05-07
+- Authors: David Müller, Agon Serifi, Sammy Christen, Ruben Grandia, Espen Knoop, Moritz Bächer
+- Topics: humanoid / physics-aware retargeting / bilevel optimization / reinforcement learning
+- Summary: Formulates retargeting as bilevel optimization in Isaac Sim with an RL tracking policy (allowing residual root force control during retargeting) at the lower level and per-body target offsets at the upper level; evaluated on Unitree G1, Lima (including hardware), and ANYmal D.
+- Notes: Published in ACM Trans. Graph. 45(4), Art. 97 (July 2026). Reports 0.00 self- and ground-penetration and 97.45% downstream G1 RL success (trained without residual forces) on filtered AMASS versus 89.93% for GMR and 95.51% for OmniRetarget, taking ~6.5 h on one GPU. Downstream errors are scored against each method's own reference. Community reproduction: [blinkReactor](repos.md#blinkreactor). [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### RoboForge: Cross-space Motion Refinement for Physically Executable Humanoid Whole-body Tracking
+- Link: https://arxiv.org/abs/2603.17927
+- Source: arXiv
+- Date: 2026-03-18
+- Authors: Xichen Yuan, Zhe Li, Zhenzhe Zhang, Yangyang Wei, Xinying Guo, Shanghang Zhang, Jianfei Yang
+- Topics: humanoid / reference refinement / sampling-based optimization / motion tracking
+- Summary: Three-stage reference refinement for Unitree G1 combining diffusion-based human-space repair, kinematic contact and collision repair, and annealed sampling-based PD control optimization in physics simulation, with 30+ motions demonstrated on hardware.
+- Notes: v3 posted 2026-11-19. With GMR and a frozen BeyondMimic tracker, reports stage-wise success rising from 89.51% → 90.14% (human repair) → 93.75% (kinematic repair) → 96.20% (annealed dynamics). Errors are measured against each refined reference; compute cost and deviation from original human motion are not reported. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### OmniTrack: General Motion Tracking via Physics-Consistent Reference
+- Link: https://arxiv.org/abs/2602.23832
+- Source: arXiv
+- Date: 2026-02-27
+- Authors: Yuhan Li, Peiyuan Zhi, Yunshen Wang, Tengyu Liu, Sixu Yan, Wenyu Liu, Xinggang Wang, Baoxiong Jia, Siyuan Huang
+- Project: https://omnitrack-humanoid.github.io/
+- Topics: humanoid / general motion tracking / physics-consistent references / teleoperation
+- Summary: Two-stage Unitree G1 framework where a privileged generalist policy in Isaac Lab converts kinematic retargets into physics-consistent rollouts used to train a deployable partial-observation tracker, demonstrating hour-long tracking and 17 consecutive side flips on hardware.
+- Notes: Reports eliminating penetration and floating in references and raising 40-clip LAFAN1 success under pushes from 88.18% to 92.57% (scored against raw references), with 84.81% on a 24-clip hard subset vs. 70.04% for BeyondMimic and 96.88% vs. 96.52–96.56% on unseen KIT clips. The second stage also adds rollout-derived contact and smoothness terms. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### HuMBLE: Human Motion-Driven Behavior Learning for Embodied Locomotion
+- Link: https://arxiv.org/abs/2610.10489
+- Source: arXiv
+- Date: 2026-10-07
+- Authors: Mike Zhang, Dongho Kang, Kevin Bergamin, Nicola Burger, Robin Deits, Jonathan Foster, Bilal Hammoud, Katie Hughes, Francesco Iacobelli, Twan Koolen, M. Eva Mungai, Zach Nobles, Shane Rozen-Levy, Jean Pierre Sleiman, Fangzhou Yu, Yunbo Zhang, Alfred Rizzi, Jessica Hodgins, Scott Kuindersma, Yeuhi Abe, Sylvain Bertrand, Farbod Farshidian
+- Topics: humanoid / locomotion / teacher-student distillation / human motion prior
+- Summary: Distills a reference-conditioned Isaac Lab teacher trained on ~3 hours of in-house mocap into a velocity-commanded proprioceptive locomotion policy with multi-task RL fine-tuning, evaluated on Atlas R1, Atlas D1, and Unitree G1.
+- Notes: Uses two-stage kinematic retargeting with frame-rate rescaling (`1/sqrt(scale)`) to preserve nominal gravity, delegating dynamic feasibility to RL. No ablation isolates the time scaling; curated human and G1 datasets are promised without printed URLs. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking
+- Link: https://arxiv.org/abs/2510.02252
+- Source: arXiv
+- Date: 2025-10-02
+- Authors: João Pedro Araújo, Yanjie Ze, Pei Xu, Jiajun Wu, C. Karen Liu
+- Code: https://github.com/YanjieZe/GMR
+- Project: https://jaraujo98.github.io/retargeting_matters
+- Topics: humanoid / kinematic retargeting / motion tracking / evaluation
+- Summary: Evaluates how kinematic retargeting choices (PHC, ProtoMotions, Mink-based GMR, and Unitree's retarget) affect single-clip BeyondMimic RL tracking on Unitree G1 across 21 LAFAN1 sequences in Isaac Sim and MuJoCo.
+- Notes: Reports >98% tracking success across all retargeters on 14 of 21 sequences and links remaining failures to kinematic artifacts (ground penetration, self-intersection, sudden joint jumps). Companion repository: [GMR](repos.md#gmr). [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### Kinodynamic Motion Retargeting for Humanoid Locomotion via Multi-Contact Whole-Body Trajectory Optimization
+- Link: https://arxiv.org/abs/2603.09956
+- Source: arXiv
+- Date: 2026-03-10
+- Authors: Xiaoyu Zhang, Steven Haener, Varun Madabushi, Maegan Tucker
+- Topics: humanoid / kinodynamic retargeting / trajectory optimization / ground-reaction forces
+- Summary: Formulates humanoid locomotion retargeting (KDMR) as multi-contact whole-body trajectory optimization (CasADi/Pinocchio) with rigid-body dynamics, torque limits, and heel/toe contact schedules from measured human ground-reaction forces, followed by BeyondMimic RL tracking on Unitree G1 hardware.
+- Notes: v2 posted 2026-07-30. Reports 38.1% (walk) and 46.8% (twist) lower global body tracking error than GMR over 100 rollouts against each policy's own training reference, at 88.6–282.4 s per 800 frames vs. 7–10 s for GMR. Evaluates two force-plate motions; only an anonymized code link is printed in the PDF. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### A Scalable Whole-body Motion Transfer via Implicit Kinodynamic Motion Retargeting
+- Link: https://arxiv.org/abs/2509.15443
+- Source: arXiv / RSS 2026 Workshop
+- Date: 2025-09-18
+- Authors: Xingyu Chen, Hanyu Wu, Sikai Wu, Mingliang Zhou, Diyun Xiang, Haodong Zhang, Yangchen Zhou, Yukang Gao, Yi Gu, Renjing Xu
+- Project: https://cybercal.github.io/webpage.ikmr
+- Topics: humanoid / neural retargeting / physics-informed fine-tuning
+- Summary: Maps human and Unitree G1 motions into a shared latent space with a graph-convolutional dual autoencoder (IKMR) pre-trained on 2,200 AMASS pairs and fine-tuned on 440 RL policy rollouts in physics simulation, reporting ~5,000 fps throughput and hardware deployment.
+- Notes: v2 posted 2026-06-30. Physics-informed fine-tuning lowers mean joint acceleration from 30.20 to 29.15 rad/s² and jerk from 456.60 to 435.37 rad/s³ across 2,400 clips; no downstream tracking comparison between pre-trained and fine-tuned models is reported. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### StableMimic: Smooth Human-Like Recovery for Humanoid Motion Tracking - Learning Beyond the Tracking Distribution for Structured Post-Fall Behavior
 - Link: https://arxiv.org/abs/2608.02385
@@ -479,6 +567,16 @@
 - Summary: Learns multi-skill legged locomotion using conditional adversarial motion priors, connecting AMP-style imitation objectives with skill-conditioned control.
 - Notes: Track condition design, discriminator structure, and skill-library assumptions for comparison with MoE and switching-criteria methods.
 
+### Spatio-Temporal Motion Retargeting for Quadruped Robots
+- Link: https://arxiv.org/abs/2404.11557
+- Source: T-RO / arXiv
+- Date: 2024-04-17
+- Authors: Taerim Yoon, Dongho Kang, Seungmin Kim, Jin Cheng, Minsung Ahn, Stelian Coros, Sungjoon Choi
+- Project: https://taerimyoon.me/Spatio-Temporal-Motion-Retargeting-for-Quadruped-Robots/
+- Topics: quadruped / spatio-temporal retargeting / trajectory optimization / imitation learning
+- Summary: Two-stage quadruped retargeter (STMR) combining constrained spatial retargeting (foot-sliding and penetration constraints) with Bayesian optimization of segment time scales around a MuJoCo model-based controller, followed by residual RL tracking in Isaac Gym and deployment on Unitree Go1, Go2, AlienGo, and B2.
+- Notes: Published in IEEE Transactions on Robotics, vol. 41, pp. 5471–5490, 2025 (v3 posted 2025-07-24). Reports 48.7 mm DTW tracking error across six motions and three quadrupeds versus 88.4 mm without retiming and 154.2 mm for the spatial stage alone (benchmark motions were elongated 2× beforehand). [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
 </details>
 
 <details>
@@ -527,6 +625,28 @@
 - Summary: Human-to-robot policy transfer through tactile alignment.
 - Notes: PDF: https://arxiv.org/pdf/2602.13579.
 
+### SPIDER: Scalable Physics-Informed Dexterous Retargeting
+- Link: https://arxiv.org/abs/2511.09484
+- Source: arXiv
+- Date: 2025-11-12
+- Authors: Chaoyi Pan, Changhao Wang, Haozhi Qi, Julen Urain, Zixi Liu, Homanga Bharadhwaj, Akash Sharma, Tingfan Wu, Guanya Shi, Jitendra Malik, Francois Hogan
+- Code: https://github.com/facebookresearch/spider
+- Project: https://jc-bao.github.io/spider-project
+- Dataset: https://huggingface.co/datasets/retarget/retarget_full
+- Topics: dexterous manipulation / humanoid loco-manipulation / physics-based retargeting / sampling-based optimization
+- Summary: Physics-in-the-loop sampling-based retargeting across 9 embodiments (dexterous hands and humanoids) in Isaac Gym, Genesis, and MuJoCo Warp with optional virtual contact guidance, reporting ~10× lower compute than RL baselines and releasing a simulated hand-object demonstration dataset.
+- Notes: v3 posted 2026-09-26. On humanoids, reports open-loop rollout error reductions over GMR on LAFAN1 and AMASS and improved humanoid box grasping; hardware experiments cover arm-hand manipulation only. Companion repository: [SPIDER](repos.md#spider). [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
+### Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model
+- Link: https://arxiv.org/abs/2611.41056
+- Source: arXiv
+- Date: 2026-11-30
+- Authors: Tenghui Wang, Kaiwen Song, Kerui Ren, Xijie Yang, Xinzhe Wang, Xingyu Miao, Yuanbo Xiangli, Tao Lu, Mulin Yu, Feng Gao
+- Project: https://sanbens.github.io/dexify/
+- Topics: dexterous manipulation / physics-based retargeting / differentiable world model
+- Summary: Trains a single tracking policy by backpropagating through a learned contact-aware differentiable world model in MuJoCo Warp to convert 26,748 kinematic hand–object clips (37.28 h, 3,406 objects) into physically feasible trajectories for XHAND and Sharpa Wave in ~15.3 GPU-hours.
+- Notes: Non-legged robot (floating-wrist dexterous hands); included for its differentiable world-model retargeting comparison with SPIDER. Main results use 4× XHAND finger torque limits (51.0% zero-shot conversion vs. 49.4% for SPIDER); at real torque limits zero-shot conversion drops to 31.0% vs. 42.4% for SPIDER. [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
+
 </details>
 
 <details>
@@ -540,6 +660,18 @@
 - Topics: quadruped / dataset / perception / state estimation / navigation / SLAM
 - Summary: Large-scale multi-modal legged-robotics dataset collected with ANYmal-D across diverse indoor and outdoor environments with high-precision ground truth.
 - Notes: Especially relevant for perception, state estimation, and navigation work that needs real-world legged data.
+
+### PHUMA: Physically Reliable Humanoid Locomotion Dataset
+- Link: https://arxiv.org/abs/2510.26236
+- Source: CoRL 2026 / arXiv
+- Date: 2025-10-30
+- Authors: Kyungmin Lee, Sibeen Kim, Youngdo Lee, Minho Park, Hyunseung Kim, Dongyoon Hwang, Donghu Kim, Hojoon Lee, Jaegul Choo
+- Code: https://github.com/DAVIAN-Robotics/PHUMA
+- Project: https://davian-robotics.github.io/PHUMA/
+- Dataset: https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA
+- Topics: humanoid / dataset / physics-aware kinematic retargeting / data curation
+- Summary: Curates a 73-hour Unitree G1 and H1-2 locomotion dataset from motion capture and internet video via physics-aware filtering and PhySINK (shape-adaptive IK with joint-feasibility, grounding, and anti-skating terms), with zero-shot G1 hardware transfer.
+- Notes: CoRL 2026 (v3 posted 2026-10-12). Reports 79.5% PHUMA Test tracking success for PhySINK vs. 76.2% for shape-adaptive IK without physical terms and 61.7% for GMR, and 87.0% vs. 50.6% with/without Humanoid-X curation. Companion [dataset](datasets.md#phuma) and [repo](repos.md#phuma). [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 </details>
 
@@ -607,6 +739,17 @@
 - Topics: humanoid / loco-manipulation / sparse tracking
 - Summary: Trains a visual planner and a whole-body tracker separately using torso, wrist and foot poses from human demonstrations. The authors demonstrate box transport on G1 hardware.
 - Notes: Section IV-C.1 explains how inverse kinematics supplies style targets, episode starts and poses for image editing. [Reading notes](notes/workhorse.md).
+
+### OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction
+- Link: https://arxiv.org/abs/2509.26633
+- Source: arXiv
+- Date: 2025-09-30
+- Authors: Lujie Yang, Xiaoyu Huang, Zhen Wu, Angjoo Kanazawa, Pieter Abbeel, Carmelo Sferrazza, C. Karen Liu, Rocky Duan, Guanya Shi
+- Project: https://omniretarget.github.io
+- Dataset: https://huggingface.co/datasets/omniretarget/OmniRetarget_Dataset
+- Topics: humanoid / kinematic retargeting / interaction mesh / loco-manipulation
+- Summary: Kinematic interaction-mesh retargeter (using Drake autodiff) that preserves robot–object–terrain spatial and contact relations under collision, joint-limit, and foot-contact constraints, leaving dynamics adaptation to downstream RL policies on Unitree G1 hardware.
+- Notes: v3 posted 2026-06-15. Reports 82.20% robot–object and 94.73% robot–terrain downstream RL success vs. 50.83% and 78.94% for GMR, and 100% for both Unitree retarget and OmniRetarget on LAFAN1 locomotion. Companion [dataset](datasets.md#omniretarget-dataset). [Comparative reading notes](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation
 - Link: https://arxiv.org/abs/2611.00193
@@ -1143,7 +1286,7 @@
 - Project: https://supermimic.github.io/
 - Topics: humanoid / differentiable world model / model-based learning / motion tracking / sim-to-real
 - Summary: Fits one differentiable world model from rigid-body simulator transitions and trains a general motion-tracking policy through analytic gradients over short imagined rollouts; transfers to a physical Unitree G1.
-- Notes: Accepted at CoRL 2026 (Oral), as stated on arXiv; proceedings publication was not verified. The paper reports surpassing its SONIC baseline return in 3 hours on one GPU, with 25 failures among 129,514 benchmark motions; these are paper-reported benchmark results. Already included in the 2026-10-22 draft; retained here as a user-requested supplementary reference. Reading notes: [notes/supermimic.md](notes/supermimic.md).
+- Notes: Accepted at CoRL 2026 (Oral), as stated on arXiv; proceedings publication was not verified. The paper reports surpassing its SONIC baseline return in 3 hours on one GPU, with 25 failures among 129,514 benchmark motions; these are paper-reported benchmark results. Already included in the 2026-10-22 draft; retained here as a user-requested supplementary reference. Reading notes: [notes/supermimic.md](notes/supermimic.md), [dynamics vs. kinematic retargeting](notes/dynamics-vs-kinematic-retargeting.md).
 
 ### FIBER: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
 - Link: https://arxiv.org/abs/2610.24675

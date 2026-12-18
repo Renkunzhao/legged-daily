@@ -235,6 +235,7 @@
 - Robot Type: humanoid
 - Simulator: MuJoCo
 - Deploy: sim
+- Paper: https://arxiv.org/abs/2510.02252
 - Summary: 使用 MuJoCo 和 Mink 在 CPU 上实时将人体动作重定向到多种人形机器人。
 - Notes: MIT。[GMR-GPU](#gmr-gpu) 是独立的 PyTorch 实现。
 
@@ -273,6 +274,36 @@
 - Deploy: data
 - Summary: 提供人体到机器人、机器人到机器人的动作重定向、可视化标定与批处理脚本。Newton 后端可在 CUDA 上并行求解多条动作。
 - Notes: Apache-2.0。[命令行工具](https://github.com/Roboparty/human-humanoid-tools/blob/main/docs/cli.md)在装有 FRAX 时默认使用 CPU 求解。平地动作可用 `--backend newton` 启用 GPU IK。
+
+### blinkReactor
+- Link: https://github.com/RoboticsResearchHubVN/blinkReactor
+- Category: retargeting
+- Robot Type: humanoid (Unitree G1)
+- Simulator: mjlab / MuJoCo Warp
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2605.06593
+- Summary: 面向 Unitree G1 的 ReActor 开源复现，改用学习得到的可微世界模型替代无模型 RL 训练跟踪策略，并提供动作导出与 Blender 实时编辑工具。
+- Notes: MIT 代码许可；不含原始动作数据（派生权重与媒体需遵循 AMASS、SMPL-X、BONES-SEED 与 LAFAN1 CC BY-NC-ND 4.0 条款）。README 报告单张 RTX 5090 约 8.5 小时处理 11,296 条 AMASS 片段（42 小时）；导出轨迹仍包含残差根部外力，且尚未在真机测试。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### SPIDER
+- Link: https://github.com/facebookresearch/spider
+- Category: retargeting
+- Robot Type: humanoid / dexterous hand
+- Simulator: Isaac Gym / Genesis / MuJoCo Warp
+- Deploy: sim
+- Paper: https://arxiv.org/abs/2511.09484
+- Summary: 覆盖灵巧手与人形机器人的物理在环采样式重定向框架，支持可选虚拟接触引导，并附带数据下载与 Viser 可视化检查工具。
+- Notes: 代码采用 Meta CC-BY-NC 许可。配套 Hugging Face 发布包 `retarget/retarget_full`（Apache-2.0）包含 7,876 条经验证的右手灵巧操作轨迹。[跨论文阅读笔记](notes/dynamics-vs-kinematic-retargeting.md)。
+
+### PHUMA
+- Link: https://github.com/DAVIAN-Robotics/PHUMA
+- Category: retargeting / dataset tooling
+- Robot Type: humanoid (Unitree G1, Unitree H1-2)
+- Simulator: Isaac Sim / MuJoCo
+- Deploy: data
+- Paper: https://arxiv.org/abs/2510.26236
+- Summary: PHUMA 数据集官方代码库，实现物理感知数据筛选、带贴地与防滑约束的体型自适应运动学重定向（PhySINK）及完整数据集重建脚本。
+- Notes: Apache-2.0。用于按说明重建未包含在公开 [PHUMA 数据集](datasets.md#phuma) 压缩包中的 LAFAN1 与 LocoMuJoCo 派生子集。
 
 ### Kimodo
 - Link: https://research.nvidia.com/labs/sil/projects/kimodo/

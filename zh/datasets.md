@@ -109,7 +109,21 @@
 - 格式： NPZ
 - 获取方式： 公开
 - 许可： MIT
+- 论文： https://arxiv.org/abs/2509.26633
 - 摘要： 保留交互关系的 retarget 结果，面向移动操作和地形技能。
+
+### PHUMA
+- Link: https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA
+- Category: 机器人动作 / 视频重建动作
+- Subject: 人形机器人（Unitree G1、Unitree H1-2）
+- Content: 论文报告 73.0 小时经筛选的动捕与网络视频运动数据；Hugging Face 公开压缩包（`data.zip`，3.42 GB）为部分发布，因上游许可限制排除了 LAFAN1 与 LocoMuJoCo 派生片段
+- Format: 单片段 `.npy` 数组（`root_trans`、`root_ori`、`dof_pos`、`fps`）
+- Access: 公开（部分发布；被排除的上游受限子集需按仓库说明本地重建）
+- License: Hugging Face 标注 Apache-2.0；原始数据上游许可仍然适用
+- Paper: https://arxiv.org/abs/2510.26236
+- Code: https://github.com/DAVIAN-Robotics/PHUMA
+- Summary: 结合物理感知筛选与 PhySINK 运动学重定向构建的人形运动数据集，CoRL 2026 论文报告了 G1 零样本真机迁移。
+- Notes: 请勿将 3.42 GB 的公开压缩包误认为完整的 73 小时数据集；LAFAN1 与 LocoMuJoCo 子集需按配套代码库步骤重建。
 
 </details>
 
