@@ -1,7 +1,7 @@
 **English** | [中文](zh/datasets.md)
 # Datasets
 
-> Long-term curated dataset list for legged robotics: robot-ready motion data, human motion capture, videos, optimization-generated references, field logs, and physical calibration data.
+> Long-term curated dataset list for legged robotics: robot-ready motion data, human and animal motion capture, videos, optimization-generated references, field logs, and physical calibration data.
 
 ---
 
@@ -170,6 +170,24 @@
 - Access: gated (manual approval)
 - License: CC-BY-4.0
 - Summary: One of the few public sets with ground-truth 3D for real flips.
+
+</details>
+
+<details>
+<summary><strong>Animal Motion Capture</strong></summary>
+
+### MANN Dog Motion Capture
+- Link: https://starke-consult.de/AI4Animation/SIGGRAPH_2018/MotionCapture.zip
+- Category: animal mocap
+- Subject: dog (quadruped)
+- Content: 51 BVH clips of one dog, about 41 minutes at 60 Hz (counted from the archive). The MANN controller built on it covers walk, pace, trot, canter, jump, sit, stand and lie
+- Format: BVH
+- Access: open (direct download, about 33 MB zip)
+- License: not stated on the AI4Animation page; the copy redistributed in motion_imitation is marked CC BY-NC 4.0
+- Paper: https://doi.org/10.1145/3197517.3201366
+- Code: https://github.com/sebastianstarke/AI4Animation/tree/master/AI4Animation/SIGGRAPH_2018
+- Summary: Dog motion capture released with Mode-Adaptive Neural Networks for Quadruped Motion Control (SIGGRAPH 2018). It is the dog data behind "Learning Agile Robotic Locomotion Skills by Imitating Animals" and its quadruped retargeting.
+- Notes: For robot use, [motion_imitation](repos.md#motion_imitation) provides joint-position exports in `retarget_motion/data`, Laikago-retargeted clips for ten skills in `motion_imitation/data/motions`, and the frame range used for each skill in `retarget_motion.py`. MANN preprocessed the raw BVH with Unity editor tools.
 
 </details>
 

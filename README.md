@@ -17,7 +17,7 @@ This repository is intended to support **research discovery, orientation, toolki
 
 - [papers.md](papers.md) — long-term curated paper list
 - [repos.md](repos.md) — long-term curated repository and toolkit list
-- [datasets.md](datasets.md) — long-term curated dataset list (robot motion, human mocap, video, optimization-generated, field logs, physical parameters)
+- [datasets.md](datasets.md) — long-term curated dataset list (robot motion, human mocap, animal mocap, video, optimization-generated, field logs, physical parameters)
 - [labs.md](labs.md) — source network for labs, professors, and related researchers
 - [jobs.md](jobs.md) — dynamic list of active or watchlisted academic and industry opportunities
 

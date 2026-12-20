@@ -17,7 +17,7 @@
 
 - [papers.md](papers.md) — 长期 curated 论文列表
 - [repos.md](repos.md) — 长期 curated 仓库和工具列表
-- [datasets.md](datasets.md) — 长期 curated 数据集列表（机器人动作、人体动捕、视频、优化生成、实机采集、物理参数）
+- [datasets.md](datasets.md) — 长期 curated 数据集列表（机器人动作、人体动捕、动物动捕、视频、优化生成、实机采集、物理参数）
 - [labs.md](labs.md) — 实验室、教授和相关研究者来源网络
 - [jobs.md](jobs.md) — 活跃或 watchlist 状态的学术/工业机会列表
 

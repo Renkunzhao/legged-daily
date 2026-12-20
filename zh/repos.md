@@ -335,6 +335,16 @@
 - Summary: 面向物理仿真中动作模仿和角色控制的框架。提供 PyRoki 脚本，将动作关键点转换为人形机器人的参考轨迹。
 - Notes: Apache-2.0。各机型的优化目标见 [G1 和 H1-2 重定向脚本](https://github.com/NVlabs/ProtoMotions/tree/main/pyroki)。
 
+### motion_imitation
+- Link: https://github.com/erwincoumans/motion_imitation
+- Category: RL / retargeting / MPC
+- Robot Type: quadruped (Unitree Laikago, A1)
+- Simulator: PyBullet
+- Deploy: both
+- Paper: https://arxiv.org/abs/2004.00784
+- Summary: 《Learning Agile Robotic Locomotion Skills by Imitating Animals》的官方代码。提供模仿参考动作的 PyBullet Gym 环境和 PPO 训练、带 Laikago / A1 / Vision60 配置的关键点 IK 重定向、十个技能的 Laikago 重定向狗动作，以及 pace、trot、spin 的预训练策略。
+- Notes: 代码为 Apache-2.0。随附的狗动捕（`retarget_motion/data`）为 CC BY-NC 4.0，来自 [MANN 狗动捕数据](datasets.md#mann-dog-motion-capture)。`paper` 分支是论文原始版本，`master` 新增了在真实 A1 上运行的全身 MPC 等功能。最近一次推送为 2023 年 3 月。参考动作采用 DeepMimic 格式。
+
 ### mjlab
 - Link: https://github.com/mujocolab/mjlab.git
 - Category: RL

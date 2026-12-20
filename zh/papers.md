@@ -509,6 +509,18 @@
 - Topics: quadruped / deformable terrain / locomotion / adaptation
 - Summary: 面向可变形地形的学习式四足运动，强调成功迁移。
 
+### Learning Agile Robotic Locomotion Skills by Imitating Animals
+- Link: https://arxiv.org/abs/2004.00784
+- Source: RSS
+- Date: 2020-04-02
+- Authors: Xue Bin Peng, Erwin Coumans, Tingnan Zhang, Tsang-Wei Edward Lee, Jie Tan, Sergey Levine
+- Code: https://github.com/erwincoumans/motion_imitation
+- Project: https://xbpeng.github.io/projects/Robotic_Imitation/index.html
+- Dataset: https://starke-consult.de/AI4Animation/SIGGRAPH_2018/MotionCapture.zip
+- Topics: 四足 / 动作模仿 / 动作重定向 / 仿真到真机 / 域适应
+- Summary: 用关键点 IK 把狗的动捕重定向到宇树 Laikago，在 PyBullet 中随机化动力学，训练以未来参考帧为条件的 DeepMimic 式跟踪器；上真机时用 advantage-weighted regression 搜索带信息瓶颈的动力学隐变量。
+- Notes: RSS 2020 最佳论文。每个技能约用 50 次真机试验完成适应。适应后在 10 个技能中的 7 个上取得最高真机回报，简单踏步类技能只靠随机化即可。未能实现大跳跃和快速奔跑。[阅读笔记](notes/imitating-animals.md)。
+
 ### RMA: Rapid Motor Adaptation for Legged Robots
 - Link: https://arxiv.org/pdf/2107.04034
 - Source: arXiv

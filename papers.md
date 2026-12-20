@@ -509,6 +509,18 @@
 - Topics: quadruped / deformable terrain / locomotion / adaptation
 - Summary: Learning-based quadruped locomotion on deformable terrain with successful transfer emphasis.
 
+### Learning Agile Robotic Locomotion Skills by Imitating Animals
+- Link: https://arxiv.org/abs/2004.00784
+- Source: RSS
+- Date: 2020-04-02
+- Authors: Xue Bin Peng, Erwin Coumans, Tingnan Zhang, Tsang-Wei Edward Lee, Jie Tan, Sergey Levine
+- Code: https://github.com/erwincoumans/motion_imitation
+- Project: https://xbpeng.github.io/projects/Robotic_Imitation/index.html
+- Dataset: https://starke-consult.de/AI4Animation/SIGGRAPH_2018/MotionCapture.zip
+- Topics: quadruped / motion imitation / motion retargeting / sim-to-real / domain adaptation
+- Summary: Keypoint IK retargets dog mocap to a Unitree Laikago. A DeepMimic-style tracker conditioned on future reference frames is trained in PyBullet with randomized dynamics, and an information-bottlenecked dynamics latent is searched on hardware with advantage-weighted regression.
+- Notes: RSS 2020 Best Paper. About 50 hardware trials adapt each skill. Adaptation gives the best real-robot return on 7 of 10 skills, while randomization alone suffices for simple stepping. Large jumps and runs were not achieved. [Reading notes](notes/imitating-animals.md).
+
 ### RMA: Rapid Motor Adaptation for Legged Robots
 - Link: https://arxiv.org/pdf/2107.04034
 - Source: arXiv

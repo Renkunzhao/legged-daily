@@ -94,7 +94,7 @@ Maintain `repos.md` as a long-term curated repository and toolkit list. Use the 
 
 ### `datasets.md`
 
-Maintain `datasets.md` as a long-term curated dataset list. Use the `New Datasets` section of `templates/legged-daily-template.md` for entry fields (including optional `Paper` and `Code` cross-links when applicable), and keep entries grouped by the categories used in the file (robot-ready motion data, human motion capture, video and video-derived motion, optimization-generated motion, robot field datasets, physical parameters and calibration; add a category only when an item fits none of them).
+Maintain `datasets.md` as a long-term curated dataset list. Use the `New Datasets` section of `templates/legged-daily-template.md` for entry fields (including optional `Paper` and `Code` cross-links when applicable), and keep entries grouped by the categories used in the file (robot-ready motion data, human motion capture, animal motion capture, video and video-derived motion, optimization-generated motion, robot field datasets, physical parameters and calibration; add a category only when an item fits none of them).
 
 Scope and boundaries:
 

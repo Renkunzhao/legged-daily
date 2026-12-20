@@ -1,7 +1,7 @@
 [English](../datasets.md) | **中文**
 # 数据集
 
-> 腿足机器人长期 curated 数据集列表：可直接用于机器人的动作数据、人体动捕、视频、优化生成的参考动作、实机采集数据，以及物理标定数据。
+> 腿足机器人长期 curated 数据集列表：可直接用于机器人的动作数据、人体与动物动捕、视频、优化生成的参考动作、实机采集数据，以及物理标定数据。
 
 ---
 
@@ -170,6 +170,24 @@
 - 获取方式： 需人工审批
 - 许可： CC-BY-4.0
 - 摘要： 少数带真实空翻 3D 真值的公开数据集之一。
+
+</details>
+
+<details>
+<summary><strong>动物动捕</strong></summary>
+
+### MANN Dog Motion Capture
+- 链接： https://starke-consult.de/AI4Animation/SIGGRAPH_2018/MotionCapture.zip
+- 类别： 动物动捕
+- 对象： 狗（四足）
+- 内容： 同一只狗的 51 段 BVH，60 Hz，共约 41 分钟（按压缩包内文件统计）。基于它训练的 MANN 控制器涵盖 walk、pace、trot、canter、跳跃、坐、站和卧
+- 格式： BVH
+- 获取方式： 公开（直接下载，压缩包约 33 MB）
+- 许可： AI4Animation 页面未注明；motion_imitation 中再分发的副本标注为 CC BY-NC 4.0
+- 论文： https://doi.org/10.1145/3197517.3201366
+- 代码： https://github.com/sebastianstarke/AI4Animation/tree/master/AI4Animation/SIGGRAPH_2018
+- 摘要： Mode-Adaptive Neural Networks for Quadruped Motion Control（SIGGRAPH 2018）随论文发布的狗动捕数据，也是《Learning Agile Robotic Locomotion Skills by Imitating Animals》及其四足重定向所用的狗数据。
+- 备注： 用于机器人时，[motion_imitation](repos.md#motion_imitation) 在 `retarget_motion/data` 中提供关节位置导出文件，在 `motion_imitation/data/motions` 中提供十个技能的 Laikago 重定向片段，并在 `retarget_motion.py` 中记录每个技能所用的帧段。MANN 原作者用 Unity 编辑器工具预处理原始 BVH。
 
 </details>
 

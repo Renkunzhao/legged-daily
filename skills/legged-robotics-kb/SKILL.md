@@ -54,7 +54,7 @@ blocks:
   `October 2026 Daily Additions`
 - **`datasets.md`** — Motion clips, field logs, and calibration data:
   `Robot-Ready Motion Data` | `Human Motion Capture` |
-  `Video and Video-Derived Motion` | `Optimization-Generated Acrobatics` |
+  `Animal Motion Capture` | `Video and Video-Derived Motion` | `Optimization-Generated Acrobatics` |
   `Robot Field Datasets` | `Physical Parameters and Calibration`
 - **`labs.md`** — Faculty, labs, source channels, and student representative works:
   `North America` | `Europe` | `Asia` | `Additional Source Signals` |

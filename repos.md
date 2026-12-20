@@ -335,6 +335,16 @@
 - Summary: Framework for physics-based motion imitation and character control. Includes PyRoki scripts that convert motion keypoints into humanoid reference trajectories.
 - Notes: Apache-2.0. See the [G1 and H1-2 retargeting scripts](https://github.com/NVlabs/ProtoMotions/tree/main/pyroki) for robot-specific objectives.
 
+### motion_imitation
+- Link: https://github.com/erwincoumans/motion_imitation
+- Category: RL / retargeting / MPC
+- Robot Type: quadruped (Unitree Laikago, A1)
+- Simulator: PyBullet
+- Deploy: both
+- Paper: https://arxiv.org/abs/2004.00784
+- Summary: Official code for "Learning Agile Robotic Locomotion Skills by Imitating Animals". Provides a PyBullet Gym environment and PPO training for imitating reference motions, keypoint IK retargeting with Laikago, A1 and Vision60 configurations, Laikago-retargeted dog clips for ten skills, and pretrained pace, trot and spin policies.
+- Notes: Apache-2.0 code. The bundled dog mocap (`retarget_motion/data`) is CC BY-NC 4.0 and comes from [MANN Dog Motion Capture](datasets.md#mann-dog-motion-capture). The `paper` branch holds the original release; `master` adds features such as whole-body MPC for a real A1. Last push March 2023. Reference motions use the DeepMimic format.
+
 ### mjlab
 - Link: https://github.com/mujocolab/mjlab.git
 - Category: RL
