@@ -88,6 +88,17 @@
 <details>
 <summary><strong>物理角色动画</strong></summary>
 
+### DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills
+- Link: https://arxiv.org/abs/1804.02717
+- Source: ACM TOG
+- Date: 2018-04-08
+- Authors: Xue Bin Peng, Pieter Abbeel, Sergey Levine, Michiel van de Panne
+- Code: https://github.com/xbpeng/DeepMimic
+- Project: https://xbpeng.github.io/projects/DeepMimic/index.html
+- Topics: 角色动画 / 动作模仿 / 强化学习
+- Summary: 以相位为条件的 PPO 策略输出 PD 目标，奖励衡量其与动捕片段在关节旋转、速度、末端和质心上的接近程度。参考状态初始化和提前终止使空翻、旋踢等动作得以学会，还可以叠加任务奖励。
+- Notes: SIGGRAPH 2018。开源代码中各奖励项的权重与论文不同。Atlas 重定向先把串联关节合并为球关节，再直接复制局部关节旋转。[阅读笔记](notes/deepmimic.md)。
+
 ### AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control
 - Link: https://arxiv.org/abs/2104.02180
 - Source: arXiv

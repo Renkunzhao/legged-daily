@@ -88,6 +88,17 @@
 <details>
 <summary><strong>Physics-based Character Animation</strong></summary>
 
+### DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills
+- Link: https://arxiv.org/abs/1804.02717
+- Source: ACM TOG
+- Date: 2018-04-08
+- Authors: Xue Bin Peng, Pieter Abbeel, Sergey Levine, Michiel van de Panne
+- Code: https://github.com/xbpeng/DeepMimic
+- Project: https://xbpeng.github.io/projects/DeepMimic/index.html
+- Topics: character animation / motion imitation / reinforcement learning
+- Summary: A phase-conditioned PPO policy outputs PD targets and is rewarded for matching a motion clip's joint rotations, velocities, end effectors and center of mass. Reference state initialization and early termination make flips and spin kicks learnable, and a task reward can be added.
+- Notes: SIGGRAPH 2018. The released code weights the reward terms differently from the paper. Atlas retargeting copies local joint rotations after merging serial joints into spherical joints. [Reading notes](notes/deepmimic.md).
+
 ### AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control
 - Link: https://arxiv.org/abs/2104.02180
 - Source: arXiv

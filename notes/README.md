@@ -9,6 +9,7 @@ Detailed reading notes for selected papers: summaries, key concepts, reported re
 
 | Note | Paper | Status |
 | --- | --- | --- |
+| [deepmimic.md](deepmimic.md) | DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills (SIGGRAPH 2018) | §§3–11 read, reward checked against official code |
 | [supermimic.md](supermimic.md) | SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model (CoRL 2026) | main text read |
 | [stablemimic.md](stablemimic.md) | StableMimic: Smooth Human-Like Recovery for Humanoid Motion Tracking (arXiv 2026) | gate inputs, recovery rewards and evaluation checked |
 | [dynamimic.md](dynamimic.md) | DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking (arXiv 2026) | contact supervision, GPU differentiation and training cost checked |
