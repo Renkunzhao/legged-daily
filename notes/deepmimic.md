@@ -14,7 +14,7 @@ PPO trains a phase-conditioned policy to output PD targets. The reward measures 
 
 - **State.** Link positions relative to the pelvis, link quaternions, and linear and angular velocities, all in a heading-aligned root frame. A **phase variable φ ∈ [0, 1]** tells the policy where it is in the clip. Task policies also receive a goal g.
 - **Action.** Target angles for per-joint PD controllers: axis-angle for spherical joints and scalar angles for knees and elbows. The policy runs at 30 Hz and the simulation at 1.2 kHz (Bullet, stable PD).
-- **Network.** An MLP with 1024 and 512 hidden units. The Gaussian policy uses a fixed diagonal covariance that is treated as a hyperparameter. Terrain tasks add a convolutional heightmap encoder.
+- **Network.** An MLP with 1024 and 512 hidden units. Terrain tasks add a convolutional heightmap encoder (see [the network section](#network-and-terrain-input-figure-2)).
 - **Reward.** r = 0.7·r^I + 0.3·r^G, where r^I = 0.65·pose + 0.1·velocity + 0.15·end-effector + 0.1·center of mass. Each term has the form exp(−k·error²).
 
 ### What does "pose" mean here?
@@ -32,6 +32,31 @@ This makes DeepMimic mostly a joint-space tracker with a few task-space correcti
 | CoM term | CoM **position** | CoM **velocity** |
 
 Decide which version you are reproducing before comparing numbers.
+
+## Network and terrain input (Figure 2)
+
+Figure 2 shows two networks. Plain imitation skills use only layers 5–7. Terrain tasks add a heightmap branch (layers 1–4) in front.
+
+| Layer | Operation | Role |
+| --- | --- | --- |
+| H | heightmap around the character | terrain input |
+| 1 | convolution, 16 filters of 8×8 | coarse terrain features |
+| 2 | convolution, 32 filters of 4×4 | finer local structure |
+| 3 | convolution, 32 filters of 4×4 | finer local structure |
+| 4 | fully connected, 64 units | compresses terrain into a 64-D feature |
+| s, g | character state (197-D for the humanoid, including φ) and task goal | proprioception and goal |
+| 5 | fully connected, 1024 units | input is the 64-D terrain feature concatenated with s and g |
+| 6 | fully connected, 512 units | |
+| 7 | linear | action mean μ(s), the PD targets (36-D for the humanoid) |
+
+- **Activations.** Hidden layers 1–6 use ReLU. The output layer is linear because actions are continuous.
+- **Only the mean is learned.** The policy is π(a|s) = N(μ(s), Σ), and Σ is a fixed diagonal hyperparameter. The value network has the same structure with a single linear output V(s).
+- **"Visuomotor" means a heightmap, not camera images.** H is sampled directly from the simulator on a grid centered on the character. The mixed-obstacle and dense-gap courses use a 1-D heightfield of 100 samples over 10 m. The winding balance beam uses a 32×32 map covering 3.5×3.5 m.
+- **Progressive training (§9).** The networks first learn to imitate on flat ground with layers 5–7 only. The heightmap branch is then added, and training continues on irregular terrain.
+- **Fusion and size.** Terrain features meet the state only once, by concatenation at layer 5. Without the heightmap branch, the humanoid network has roughly 0.74 M weights (197→1024→512→36) [estimate].
+- **Not stated in the paper.** Convolution strides and padding, whether the 1-D heightfield uses 1-D convolutions, and how the new layer-5 input weights are initialized when the branch is added.
+
+Robot-centric height scans concatenated with proprioception later became a common input for legged-robot RL [interpretation]. On hardware, the heightmap must be reconstructed from depth cameras or lidar, with noise and latency. DeepMimic reads it from the simulator.
 
 ## Why RSI and ET matter
 
@@ -51,6 +76,8 @@ Decide which version you are reproducing before comparing numbers.
 ## Imitation plus a task
 
 With both objectives, the strike policy hits 99% of targets and the throw policy 75% (Table 4). Imitation alone gives 19% and 5%. A task reward alone succeeds 55% and 93% of the time, but the motion looks unnatural. For example, the character runs toward the target holding the ball instead of throwing it.
+
+The supplementary video shows the same effect for locomotion. Its "Humanoid: Run" clip is captioned "Without a reference motion, the policy develops a peculiar gait." In that clip, the character moves forward with one arm raised, the torso leaning back and one knee lifted high in a lunging hop. The task is achieved, but the motion has the artifacts the introduction attributes to pure deep RL: extraneous upper-body motion, peculiar gaits and unrealistic posture. The reference clip specifies how to move, and the task reward specifies what to achieve.
 
 ## Combining multiple clips (§7, §10.2)
 
