@@ -77,7 +77,7 @@ Robot-centric height scans concatenated with proprioception later became a commo
 
 With both objectives, the strike policy hits 99% of targets and the throw policy 75% (Table 4). Imitation alone gives 19% and 5%. A task reward alone succeeds 55% and 93% of the time, but the motion looks unnatural. For example, the character runs toward the target holding the ball instead of throwing it.
 
-The supplementary video shows the same effect for locomotion. Its "Humanoid: Run" clip is captioned "Without a reference motion, the policy develops a peculiar gait." In that clip, the character moves forward with one arm raised, the torso leaning back and one knee lifted high in a lunging hop. The task is achieved, but the motion has the artifacts the introduction attributes to pure deep RL: extraneous upper-body motion, peculiar gaits and unrealistic posture. The reference clip specifies how to move, and the task reward specifies what to achieve.
+The [main video](https://www.youtube.com/watch?v=vppFvq2quQ0&t=77s) shows the same effect for locomotion. Its "Humanoid: Run" clip is captioned "Without a reference motion, the policy develops a peculiar gait." In that clip, the character leaps forward in long strides with its arms raised and swinging, while the torso leans forward or stays nearly upright. The task is achieved, but the motion has the artifacts the introduction attributes to pure deep RL: extraneous upper-body motion, peculiar gaits and unrealistic posture. The reference clip specifies how to move, and the task reward specifies what to achieve.
 
 ## Combining multiple clips (§7, §10.2)
 
